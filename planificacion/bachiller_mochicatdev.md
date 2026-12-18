@@ -18,6 +18,10 @@
 6. [Reglas de negocio](#6-reglas-de-negocio)
 7. [Modelo de datos](#7-modelo-de-datos)
 8. [Mapa de pantallas y flujos](#8-mapa-de-pantallas-y-flujos)
+9. [Alcance y fases](#9-alcance-y-fases)
+10. [Supuestos y decisiones pendientes](#10-supuestos-y-decisiones-pendientes)
+11. [Riesgos y mitigaciones](#11-riesgos-y-mitigaciones)
+12. [Criterios de aceptación del MVP](#12-criterios-de-aceptación-del-mvp)
 
 ## 1. Descripción del proyecto
 
@@ -56,6 +60,8 @@ bachiller_mochicatdev/
 ```
 
 Cada proyecto debe incluir un archivo `project.json` con sus metadatos. El catálogo web se alimenta de esos metadatos para evitar duplicar información.
+
+> **Nota:** el catálogo público puede funcionar como sitio estático en la primera fase. Las funciones que requieren persistencia (inicio de sesión del administrador, comentarios y calificaciones) necesitan un backend o un servicio BaaS; estas decisiones se detallan en [Supuestos y decisiones pendientes](#10-supuestos-y-decisiones-pendientes).
 
 ## 3. Usuarios y actores
 
@@ -132,3 +138,75 @@ Relaciones: un proyecto puede tener muchos comentarios y muchas calificaciones; 
 2. **Panel / Lista de proyectos:** vista completa (públicos y privados) con estado y botón rápido para ocultar o mostrar.
 3. **Formulario para crear o editar proyecto:** todos los campos del proyecto y botón "Sincronizar fecha desde GitHub".
 4. **Moderación de comentarios:** lista de comentarios recibidos (con opción de ver el correo si es necesario para moderar) y botón para eliminar spam o comentarios indebidos.
+
+## 9. Alcance y fases
+
+Para que el proyecto sea viable, se propone entregarlo por fases. El orden puede ajustarse según el tiempo disponible, pero cada fase debe poder funcionar por sí sola.
+
+### 9.1 Fase 1 — MVP: monorepo y catálogo público
+
+- Crear la estructura de carpetas de proyectos y el estándar `project.json`.
+- Configurar el catálogo web público con búsqueda, filtros y vista de detalle.
+- Mostrar solo proyectos con visibilidad pública.
+- Sincronizar las fechas de actualización desde GitHub mediante un script o GitHub Actions.
+- Desplegar el catálogo como sitio estático.
+
+Esta fase no requiere backend ni base de datos y es alcanzable con un sitio estático o un framework de generación estática.
+
+### 9.2 Fase 2 — Panel de administración
+
+- Implementar inicio y cierre de sesión del administrador.
+- Permitir crear, editar, eliminar y cambiar la visibilidad de proyectos.
+- Validar duplicados por `slug` o nombre antes de guardar.
+- Agregar el botón "Sincronizar fecha desde GitHub".
+- Elegir un backend o servicio BaaS para persistir los cambios (ver [Supuestos y decisiones pendientes](#10-supuestos-y-decisiones-pendientes)).
+
+### 9.3 Fase 3 — Participación de visitantes
+
+- Habilitar calificaciones de 1 a 5 con control de votos duplicados.
+- Habilitar comentarios con validación de correo y verificación mediante enlace o código.
+- Implementar moderación de comentarios desde el panel del administrador.
+- Configurar un servicio de envío de correos y protección básica contra spam.
+
+### 9.4 Fase 4 — Mejoras opcionales
+
+- Automatizar la sincronización de fechas con webhooks o tareas programadas.
+- Añadir estadísticas básicas de visitas y proyectos más consultados.
+- Incorporar filtros adicionales o vista de etiquetas.
+- Mejorar la accesibilidad y el rendimiento con base en mediciones reales.
+
+## 10. Supuestos y decisiones pendientes
+
+| Tema | Supuesto o decisión pendiente |
+| --- | --- |
+| Backend y base de datos | El catálogo público puede ser estático en la Fase 1. Para el panel de administración, comentarios y calificaciones se necesita persistencia; opciones a evaluar: Supabase, Firebase, Cloudflare D1 o funciones serverless. |
+| Envío de correos | La verificación de comentarios requiere un proveedor externo de correo (por ejemplo, Resend o SendGrid). Debe confirmarse que el plan gratuito sea suficiente. |
+| Autenticación del administrador | Definir si se usa autenticación gestionada por el proveedor (por ejemplo, Supabase Auth) o una sesión propia. Nunca almacenar contraseñas en texto plano. |
+| Calificaciones | Definir si se exige correo verificado o si se controla por huella del navegador/IP, y si se permite una sola calificación por visitante y proyecto. |
+| Moderación de comentarios | Definir si basta con la verificación de correo o si además se requiere aprobación manual del administrador antes de publicar. |
+| Prioridad de comentarios | RF-07 tiene prioridad baja mientras RF-12 (verificación de correo) tiene prioridad alta. Conviene alinear ambas prioridades o mover los comentarios a una fase posterior. |
+| Alcance de la Fase 1 | Confirmar si el panel de administración entra en el MVP o si se deja para la Fase 2 y la gestión inicial se hace editando `project.json`. |
+| Estructura del monorepo | Confirmar los nombres de las carpetas `proyectos/` y `catalogo-web/` y el uso obligatorio de `project.json`. |
+
+## 11. Riesgos y mitigaciones
+
+| Riesgo | Impacto | Mitigación |
+| --- | --- | --- |
+| Límite de peticiones de la API de GitHub | Las fechas de actualización no se actualizan o el catálogo falla. | Cachear los resultados y sincronizar durante el build o con GitHub Actions en lugar de consultar en cada visita. |
+| Dependencia de un servicio externo para correo o backend | Los comentarios, calificaciones o el panel dejan de funcionar si se agota la cuota gratuita. | Elegir planes gratuitos suficientes para el volumen esperado, manejar errores y documentar el proveedor usado. |
+| Spam en comentarios | El catálogo se llena de contenido no deseado. | Exigir verificación de correo, limitar la frecuencia de envíos y permitir moderación y eliminación. |
+| Exposición de correos o datos privados | Pérdida de privacidad de los visitantes. | No devolver correos en la API pública, restringir su acceso al administrador y usar hash para tokens y contraseñas. |
+| Proyectos duplicados o metadatos inconsistentes | El catálogo muestra información duplicada o incompleta. | Validar `project.json` con un esquema y comprobar que el `slug` sea único antes de publicar. |
+| Complejidad innecesaria para un proyecto escolar | El proyecto no se termina a tiempo. | Entregar por fases y dejar las funciones interactivas para después de tener funcionando el catálogo público. |
+
+## 12. Criterios de aceptación del MVP
+
+- [ ] Cada proyecto escolar está en su propia carpeta dentro de `proyectos/` y tiene un `project.json` válido con un `slug` único.
+- [ ] El catálogo muestra únicamente proyectos con visibilidad pública.
+- [ ] La búsqueda por palabra clave y los filtros por materia, año, estado y tecnología funcionan correctamente.
+- [ ] La vista de detalle muestra descripción, tecnologías, estado, enlaces a código y demo (si aplica) y fecha de actualización.
+- [ ] El catálogo carga y filtra en menos de 1 segundo en condiciones normales de red.
+- [ ] La interfaz es adaptable a escritorio y móvil y respeta la identidad visual de mochicatdev.
+- [ ] La fecha de actualización se obtiene de GitHub o se actualiza mediante un script o GitHub Actions.
+- [ ] No se exponen correos electrónicos ni tokens en el frontend público.
+- [ ] El sitio se despliega sin errores y sin enlaces rotos en la navegación principal.
