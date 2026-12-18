@@ -31,6 +31,12 @@ Así limpiar el perfil personal mochicatdev. Adicional crear un buscador interac
 | RF-05 | Visualización de Proyectos Públicos | Mostrar la ficha del proyecto, vista previa o enlace/demo y estado (público o privado/archivado) | Visitante | Alta |
 | RF-06 | Calificación de Proyectos | Permitir que los visitantes asignen una valoración o puntaje a proyectos públicos | Visitante Media |
 | RF-07 | Comentarios y Críticas | Permitir dejar comentarios o reseñas en proyectos públicos (idealmente con moderación o validación anti-spam) | Visitante | Baja |
+| RF-08 | Autenticación de Administrador | Permitir al administrador iniciar y cerrar sesión para acceder al panel de gestión | Administrador | Alta |
+| RF-09 | Control de Visibilidad | Permitir alternar cada proyecto entre visible (público) y oculto (privado) | Administrador | Alta |
+| RF-10 | Validación de Correo en Comentarios | Exigir e validar un formato de correo electrónico antes de guardar un comentario o crítica | Sistema | Media |
+| RF-11 | Moderación de Comentarios | Permitir al administrador ver y eliminar comentarios indebidos o spam | Administrador | Media |
+| RF-12 | Verificación de Correo | Enviar un código o enlace de confirmación al correo ingresado y publicar el comentario solo tras validarlo | Sistema | Alta |
+| RF-13 | Detección Automática desde GitHub | Consultar el repositorio en GitHub para actualizar la fecha del último cambio de cada proyecto | Sistema | Media |
 
 ### Requisitos No Funcionales
 
@@ -51,3 +57,5 @@ RN-02 | Acceso de Administrador | Solo el administrador autenticado (mochicatdev
 RN-03 | Correo Obligatorio para Comentar | Para publicar un comentario o crítica, el visitante debe ingresar obligatoriamente un correo electrónico válido (sin exponerlo públicamente a otros usuarios). |
 RN-04 | Privacidad del Correo | El correo electrónico del comentarista se guarda de forma privada (solo visible para el administrador o para control anti-spam/moderación). |
 RN-05 | Control de Visibilidad | Los proyectos marcados como privados/ocultos no deben aparecer en el buscador para visitantes; solo el administrador los ve. |
+| RN-06 | Verificación de Correo | Un comentario o critica queda en estado Pendiente y no se muestra publicamente hasta que el visitante confirme su correo electrónico mediante un enlace o código de verificación |
+| RN-07 | Sincronización de Actualizaciones | La fecha de última actualización de cada proyecto se obtiene automáticamente a partir de la actividad (último commit) en su carpeta correspondiente dentro del monorepo de GitHub |
