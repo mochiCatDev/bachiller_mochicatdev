@@ -41,3 +41,13 @@ Así limpiar el perfil personal mochicatdev. Adicional crear un buscador interac
 - **RNF-03 (Identidad Visual):** El buscador interactivo debe reflejar la estética, colores y personalidad de mochicatdev en escritorio y móvil.
 
 - **RNF-04 (Seguridad y Control de Acceso):** Solo el administrador puede crear, modificar o eliminar proyectos; los visitantes solo interactúan con funciones públicas (ver, buscar, calificar, comentar).
+
+### Reglas de Negocio
+
+| Código | Regla de Negocio | Descripción |
+| --- | --- | --- |
+RN-01 | Acceso de Visitante | Los visitantes pueden explorar | buscar y ver proyectos públicos sin necesidad de crear cuenta ni iniciar sesión. |
+RN-02 | Acceso de Administrador | Solo el administrador autenticado (mochicatdev) puede crear,  editar,  eliminar o cambiar la visibilidad de los proyectos. |
+RN-03 | Correo Obligatorio para Comentar | Para publicar un comentario o crítica, el visitante debe ingresar obligatoriamente un correo electrónico válido (sin exponerlo públicamente a otros usuarios). |
+RN-04 | Privacidad del Correo | El correo electrónico del comentarista se guarda de forma privada (solo visible para el administrador o para control anti-spam/moderación). |
+RN-05 | Control de Visibilidad | Los proyectos marcados como privados/ocultos no deben aparecer en el buscador para visitantes; solo el administrador los ve. |
