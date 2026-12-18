@@ -31,3 +31,13 @@ Así limpiar el perfil personal mochicatdev. Adicional crear un buscador interac
 | RF-05 | Visualización de Proyectos Públicos | Mostrar la ficha del proyecto, vista previa o enlace/demo y estado (público o privado/archivado) | Visitante | Alta |
 | RF-06 | Calificación de Proyectos | Permitir que los visitantes asignen una valoración o puntaje a proyectos públicos | Visitante Media |
 | RF-07 | Comentarios y Críticas | Permitir dejar comentarios o reseñas en proyectos públicos (idealmente con moderación o validación anti-spam) | Visitante | Baja |
+
+### Requisitos No Funcionales
+
+- **RNF-01 (Organización / Mantenibilidad):** Cada proyecto debe vivir en su propia carpeta aislada dentro del monorepo con una estructura de metadatos consistente (por ejemplo, un archivo project.json o metadata.json).
+
+- **RNF-02 (Rendimiento del Buscador):** El catálogo web debe cargar y filtrar los proyectos en menos de 1 segundo para una experiencia fluida.
+
+- **RNF-03 (Identidad Visual):** El buscador interactivo debe reflejar la estética, colores y personalidad de mochicatdev en escritorio y móvil.
+
+- **RNF-04 (Seguridad y Control de Acceso):** Solo el administrador puede crear, modificar o eliminar proyectos; los visitantes solo interactúan con funciones públicas (ver, buscar, calificar, comentar).
