@@ -7,6 +7,7 @@
 | Estado | En planificación |
 | Versión | 1.0 |
 | Última actualización | 2026-12-18 |
+| Especificación de la API | [docs/api_spec.md](../docs/api_spec.md) |
 
 ## Contenido
 
@@ -61,6 +62,8 @@ bachiller_mochicatdev/
 
 Cada proyecto debe incluir un archivo `project.json` con sus metadatos. El catálogo web se alimenta de esos metadatos para evitar duplicar información.
 
+La especificación preliminar de los endpoints está en [docs/api_spec.md](../docs/api_spec.md).
+
 > **Nota:** el catálogo público puede funcionar como sitio estático en la primera fase. Las funciones que requieren persistencia (inicio de sesión del administrador, comentarios y calificaciones) necesitan un backend o un servicio BaaS; estas decisiones se detallan en [Supuestos y decisiones pendientes](#10-supuestos-y-decisiones-pendientes).
 
 ## 3. Usuarios y actores
@@ -78,7 +81,7 @@ Cada proyecto debe incluir un archivo `project.json` con sus metadatos. El catá
 | RF-01 | Gestión de proyectos | Permitir crear, modificar, buscar y eliminar proyectos. | Administrador | Alta |
 | RF-02 | Prevención de duplicados | Validar que un proyecto no se registre dos veces (por nombre o identificador único). | Sistema | Alta |
 | RF-03 | Registro automático de fechas | Guardar automáticamente la fecha de creación de cada proyecto. | Sistema | Media |
-| RF-04 | Buscador con filtros interactivos | Permitir a los visitantes buscar proyectos por palabra clave y filtrar por asignatura, año, tecnología o tipo. | Visitante | Alta |
+| RF-04 | Buscador con filtros interactivos | Permitir a los visitantes buscar proyectos por palabra clave y filtrar por asignatura, año, estado, tecnología o etiquetas. | Visitante | Alta |
 | RF-05 | Visualización de proyectos públicos | Mostrar la ficha del proyecto, vista previa o enlace de demo y su estado (en progreso, terminado o cancelado). | Visitante | Alta |
 | RF-06 | Calificación de proyectos | Permitir que los visitantes asignen una valoración o puntaje a los proyectos públicos. | Visitante | Media |
 | RF-07 | Comentarios y críticas | Permitir dejar comentarios o reseñas en proyectos públicos, sujetos a verificación de correo y moderación. | Visitante | Baja |
@@ -127,7 +130,7 @@ Relaciones: un proyecto puede tener muchos comentarios y muchas calificaciones; 
 
 ### 8.1 Zona pública (visitante, sin inicio de sesión)
 
-1. **Inicio / Buscador interactivo (estilo mochicatdev):** barra de búsqueda, filtros por materia, año, estado y tags, y cuadrícula de tarjetas solo con proyectos públicos (mostrando "Actualizado hace X").
+1. **Inicio / Buscador interactivo (estilo mochicatdev):** barra de búsqueda, filtros por materia, año, estado, tecnología y tags, y cuadrícula de tarjetas solo con proyectos públicos (mostrando "Actualizado hace X").
 2. **Detalle de proyecto:** historia, tecnologías, estado, botón al código en GitHub, botón a demo en vivo (si aplica), calificación y sección de comentarios verificados.
 3. **Flujo para comentar:** el visitante escribe el comentario y su correo → el sistema envía una confirmación → el visitante confirma → el comentario se publica.
 4. **Flujo para calificar:** el visitante selecciona un puntaje de 1 a 5; el sistema registra la calificación y evita votos duplicados según la regla que se defina.
@@ -203,7 +206,7 @@ Esta fase no requiere backend ni base de datos y es alcanzable con un sitio est�
 
 - [ ] Cada proyecto escolar está en su propia carpeta dentro de `proyectos/` y tiene un `project.json` válido con un `slug` único.
 - [ ] El catálogo muestra únicamente proyectos con visibilidad pública.
-- [ ] La búsqueda por palabra clave y los filtros por materia, año, estado y tecnología funcionan correctamente.
+- [ ] La búsqueda por palabra clave y los filtros por materia, año, estado, tecnología y etiquetas funcionan correctamente.
 - [ ] La vista de detalle muestra descripción, tecnologías, estado, enlaces a código y demo (si aplica) y fecha de actualización.
 - [ ] El catálogo carga y filtra en menos de 1 segundo en condiciones normales de red.
 - [ ] La interfaz es adaptable a escritorio y móvil y respeta la identidad visual de mochicatdev.
