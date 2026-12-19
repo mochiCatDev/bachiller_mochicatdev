@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "titulo": "Introducción",
+    "descripcion": "Nuestra propuesta busca transformar los residuos orgánicos de nuestro hogar en abono rico en nutrientes, reduciendo nuestra huella de carbono y mejorando la salud de nuestras plantas.",
+    "contenidoOculto": "<p>Al separar los restos orgánicos desde casa disminuimos el volumen de basura enviada al relleno sanitario, reducimos las emisiones de gases de efecto invernadero y obtenemos un fertilizante natural libre de químicos.</p>"
+  },
+  {
+    "id": 2,
+    "titulo": "Clasificación de Residuos",
+    "descripcion": "Para que el compost tenga éxito, mantendremos una proporción equilibrada entre materiales ricos en Nitrógeno y Carbono.",
+    "contenidoOculto": "<h3>Residuos Verdes (Nitrógeno)</h3><ul><li>Cáscaras de frutas y restos de verduras.</li><li>Restos de café y bolsitas de té (sin grapas).</li><li>Restos de poda de plantas verdes.</li><li>Cáscaras de huevo (trituradas).</li></ul><h3>Residuos Secos (Carbono)</h3><ul><li>Hojas secas de jardín.</li><li>Cartón sin tintas químicas (picado en trozos pequeños).</li><li>Papel periódico triturado.</li><li>Aserrín de madera natural.</li></ul><p><strong>Evitar:</strong> carnes, lácteos, grasas, aceites, heces de mascotas ni plantas enfermas o con pesticidas.</p>"
+  },
+  {
+    "id": 3,
+    "titulo": "Proceso de Compostaje",
+    "descripcion": "Seguimos cinco pasos clave desde la base del contenedor hasta obtener el abono listo para usar.",
+    "contenidoOculto": "<ol><li><strong>Preparación de la Base:</strong> colocaremos una primera capa de 5 cm de materiales secos (ramas finas o cartón) en el fondo para asegurar que el aire circule por debajo.</li><li><strong>Llenado por Capas:</strong> aplicaremos la técnica del \"Lasaña\": una capa de residuos verdes seguida de una capa de residuos secos. La última capa siempre debe ser de secos para evitar olores y moscas.</li><li><strong>Hidratación:</strong> humedeceremos la mezcla sin encharcarla. Debe sentirse como una \"esponja escurrida\".</li><li><strong>Aireación Semanal:</strong> una vez a la semana, usaremos una horquilla o pala para remover la mezcla. Esto aporta el oxígeno necesario para que los microorganismos trabajen.</li><li><strong>Cosecha:</strong> tras el tiempo de espera, pasaremos el material por un tamiz o colador grande para separar el abono fino de los trozos que aún necesitan más tiempo.</li></ol>"
+  },
+  {
+    "id": 4,
+    "titulo": "Logística y Ubicación",
+    "descripcion": "Organizamos el espacio y los tiempos estimados para mantener el sistema ventilado, limpio y funcional en casa.",
+    "contenidoOculto": "<h3>Ubicación</h3><p>Utilizaremos un balde plástico de 20 litros adaptado con perforaciones laterales para la ventilación. Se ubicará en la logia/lavandería de nuestro departamento, un lugar protegido de la lluvia directa pero con buena ventilación.</p><h3>Tiempo Estimado</h3><p>Proyectamos obtener la primera cosecha en 3 a 5 meses, dependiendo de la temperatura ambiente y la frecuencia del volteo.</p>"
+  },
+  {
+    "id": 5,
+    "titulo": "Uso Final del Compost",
+    "descripcion": "El \"oro negro\" obtenido se utilizará para nutrir nuestras plantas y compartir el hábito con el entorno cercano.",
+    "contenidoOculto": "<ul><li>Abonar nuestras macetas de interior (Monstera y Suculentas), mezclando el compost maduro con sustrato para mejorar su aireación y nutrientes.</li><li>Regalar pequeñas muestras en frascos de vidrio a nuestros vecinos para incentivar la práctica en la comunidad.</li></ul><p><strong>Tip de uso:</strong> conviene mezclarlo con tierra en lugar de usarlo al 100% puro en macetas delicadas.</p>"
+  }
+]
