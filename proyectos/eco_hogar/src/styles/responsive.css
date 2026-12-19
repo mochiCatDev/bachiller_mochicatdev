@@ -1,0 +1,85 @@
+@media (max-width: 768px) {
+  .card_header {
+    width: calc(100% - 24px);
+    padding: 20px 16px;
+    margin: 12px 12px 16px;
+    border-radius: 18px 45px 18px 50px / 50px 18px 45px 18px;
+  }
+
+  .card_header h1 {
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  .card_header h2 {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .card_main {
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  .card_main_dato {
+    margin: 18px 0;
+    padding: 22px 18px;
+    border-radius: 18px 45px 18px 50px / 50px 18px 45px 18px;
+    box-shadow: 4px 4px 0px #8d6e63;
+  }
+
+  .card_main_dato:hover {
+    transform: none;
+    box-shadow: 4px 4px 0px #8d6e63;
+  }
+
+  .card_main_dato h2 {
+    font-size: 20px;
+  }
+
+  .card_main_dato p {
+    font-size: 16px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-panel {
+    max-width: 100%;
+    border-radius: 18px 40px 18px 45px / 45px 18px 40px 18px;
+    box-shadow: 4px 4px 0px #8d6e63;
+  }
+
+  .modal-header {
+    padding: 14px 16px 12px;
+  }
+
+  .modal-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .modal-body {
+    padding: 14px 16px 20px;
+    font-size: 0.95rem;
+  }
+
+  .btn-eco {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .card_header h1 {
+    font-size: 1.45rem;
+  }
+
+  .card_main_dato {
+    padding: 18px 14px;
+  }
+
+  .modal-header {
+    flex-wrap: wrap;
+  }
+}
