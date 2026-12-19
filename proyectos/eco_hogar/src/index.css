@@ -42,3 +42,32 @@ body {
 .card_header h2 {
   font-family: "Pangolin", cursive;
 }
+
+.card_footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 12px 20px;
+  padding: 12px;
+  border: 4px solid #5d4037;
+  border-radius: 15px 90px 20px 100px / 100px 20px 95px 15px;
+  background: #dac5c1;
+  box-shadow: 6px 6px 0 #8d6e63;
+  font-family: "Zilla Slab", serif;
+  gap: 12px;
+}
+.card_footer p {
+  font-size: 18px;
+}
+
+.card_footer img {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  font-weight: bold;
+  transition: transform 0.6s ease-in-out;
+}
+
+.card_footer img:hover {
+  transform: rotate(360deg);
+}
