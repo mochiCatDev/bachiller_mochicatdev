@@ -21,6 +21,12 @@ function App() {
           />
         ))}
       </main>
+      <footer className="card_footer">
+        <a href="https://github.com/mochiCatDev" target="_blank" rel="noopener noreferrer">
+          <img src="https://avatars.githubusercontent.com/u/230013094?v=4" />
+        </a>
+        <p>MochiCatDev and David Peréz</p>
+      </footer>
     </>
   );
 }
