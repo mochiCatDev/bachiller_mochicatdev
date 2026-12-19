@@ -15,12 +15,19 @@
   position: relative;
   border-radius: 15px 90px 20px 100px / 100px 20px 95px 15px;
   box-shadow: 6px 6px 0px #8d6e63;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+.card_main_dato:hover {
+  transform: translateY(-2px);
+  box-shadow: 7px 8px 0px #8d6e63;
 }
 
 .card_main_dato h2 {
