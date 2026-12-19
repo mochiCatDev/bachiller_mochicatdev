@@ -15,7 +15,7 @@ body {
   justify-content: center;
   margin: auto;
   width: 60%;
-  background-image: url("./assets/fondo.png");
+  background-image: url("../assets/fondo.png");
   background-repeat: no-repeat;
   background-size: cover;
 }
