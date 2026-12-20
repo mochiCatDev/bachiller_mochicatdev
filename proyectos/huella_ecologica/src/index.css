@@ -1,0 +1,99 @@
+:root {
+  --primario: #ccffeb;
+  --secundario: #95d5b2;
+  --fondo-oscuro: #081c1580;
+  --texto-claro: #f8fff9;
+  --texto-muted: #b7e4c7;
+  --acento: #40916c;
+  --acento-kawaii: #ffb7ff;
+  --glass-bg: rgba(27, 67, 50, 0.8);
+  --borde-neon: rgba(183, 228, 199, 0.5);
+  --shojo-glow: 0 0 20px rgba(255, 183, 255, 0.3);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(circle, transparent 20%, var(--fondo-oscuro) 100%),
+    url("src/assets/fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--texto-claro);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#main-header {
+  width: 75%;
+  max-width: 850px;
+  margin: 30px auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 5px double var(--borde-neon);
+  border-radius: 40px 15px 40px 15px;
+  padding: 30px;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: visible;
+}
+
+#main-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#main-header:hover {
+  filter: brightness(1.1);
+  transform: translateY(-3px);
+}
+
+#main-header img {
+  width: 120px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px var(--primario));
+}
+
+.main-title {
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 0px var(--acento);
+  color: var(--primario);
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 1.5rem;
+  }
+
+  #main-header img {
+    width: 100px;
+  }
+}
