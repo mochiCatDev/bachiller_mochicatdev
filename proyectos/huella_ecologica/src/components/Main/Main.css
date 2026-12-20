@@ -1,0 +1,57 @@
+main {
+  width: 75%;
+  max-width: 850px;
+  margin: 30px auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 5px double var(--borde-neon);
+  border-radius: 40px 15px 40px 15px;
+  padding: 30px;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: visible;
+}
+
+main .comiendo-gif {
+  position: absolute;
+  width: 110px;
+  top: -20px;
+  right: -20px;
+  filter: drop-shadow(0 0 10px var(--acento-kawaii));
+  animation: 3s ease-in-out 0s infinite normal none running float;
+}
+
+main .section-subtitle {
+  color: var(--primario);
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.7rem;
+  text-shadow: rgba(0, 0, 0, 0.5) 2px 2px 0px;
+  padding: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--fondo-oscuro),
+    transparent
+  );
+  border-radius: 50px;
+}
+
+main u {
+  color: var(--acento-kawaii);
+  font-weight: bold;
+  text-decoration: underline wavy var(--secundario);
+}
+
+@media (max-width: 768px) {
+  main .comiendo-gif {
+    width: 100px;
+    top: -15px;
+    right: -30px;
+  }
+
+  main .section-subtitle {
+    font-size: 1.2rem;
+  }
+}
