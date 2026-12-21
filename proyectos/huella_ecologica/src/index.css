@@ -1,0 +1,84 @@
+:root {
+  --primario: #ccffeb;
+  --secundario: #95d5b2;
+  --fondo-oscuro: #081c1580;
+  --texto-claro: #f8fff9;
+  --texto-muted: #b7e4c7;
+  --acento: #40916c;
+  --acento-suave: #ffc2e2;
+  --acento-suave-traslucido: rgba(255, 194, 226, 0.55);
+  --glass-bg: rgba(27, 67, 50, 0.8);
+  --borde-suave: rgba(183, 228, 199, 0.45);
+  --sombra-suave: 0 12px 28px rgba(4, 26, 18, 0.32), 0 3px 10px rgba(4, 26, 18, 0.16);
+  --sombra-tarjeta: 0 8px 18px rgba(4, 26, 18, 0.2);
+  --radio-panel: 26px;
+  --radio-tarjeta: 18px;
+  --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(circle, transparent 20%, var(--fondo-oscuro) 100%),
+    url("src/assets/fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--texto-claro);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--acento-suave);
+  color: #3d2436;
+}
+
+.contenido_central {
+  width: min(1120px, 94%);
+  margin: 0 auto;
+  padding: 18px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.page-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  main .comiendo-gif,
+  .header-icon {
+    animation: none;
+  }
+}

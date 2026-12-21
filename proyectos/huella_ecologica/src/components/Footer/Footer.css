@@ -1,0 +1,34 @@
+.footer-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--borde-suave);
+  border-radius: 22px;
+  box-shadow: var(--sombra-suave);
+}
+
+.footer-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--borde-suave);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: all 0.3s ease-in;
+}
+
+.footer-avatar:hover {
+  transform: rotate(360deg);
+}
+
+.footer-text {
+  color: var(--texto-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
