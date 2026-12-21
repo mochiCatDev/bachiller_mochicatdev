@@ -1,0 +1,53 @@
+.table-container {
+  overflow-x: auto;
+  border-radius: 24px;
+  border: 1px solid var(--borde-suave);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.data-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.column-header {
+  background: linear-gradient(90deg, var(--acento), #2d6a4f);
+  color: white;
+  padding: 16px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--borde-suave);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.table-row {
+  transition: var(--transition);
+}
+
+.table-row td {
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(183, 228, 199, 0.18);
+  color: var(--texto-claro);
+  line-height: 1.55;
+}
+
+.table-row:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.table-row:hover {
+  background-color: rgba(255, 194, 226, 0.12);
+}
+
+.resource-type {
+  color: var(--primario);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.activity-desc {
+  color: var(--texto-muted);
+}

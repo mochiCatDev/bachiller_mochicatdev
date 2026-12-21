@@ -1,0 +1,116 @@
+.tree-nav {
+  flex: 0 0 248px;
+  position: sticky;
+  top: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--borde-suave);
+  border-radius: 28px;
+  box-shadow: var(--sombra-suave);
+  padding: 24px 20px 20px;
+}
+
+.tree-root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primario);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.tree-root::before {
+  content: "";
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acento-suave);
+  box-shadow: 0 0 0 4px rgba(255, 194, 226, 0.18);
+}
+
+.tree-branches {
+  list-style: none;
+  position: relative;
+  margin-top: 10px;
+  margin-left: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tree-branches::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 20px;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(var(--secundario), var(--acento-suave));
+  opacity: 0.55;
+}
+
+.tree-branch {
+  position: relative;
+  padding-left: 26px;
+}
+
+.tree-branch::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 19px;
+  width: 15px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--secundario);
+  opacity: 0.65;
+}
+
+.tree-branch::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 1px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acento-suave);
+  box-shadow: 0 0 0 3px rgba(255, 194, 226, 0.16);
+}
+
+.tree-link {
+  display: block;
+  padding: 8px 11px;
+  border-radius: 14px;
+  color: var(--texto-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  transition: var(--transition);
+}
+
+.tree-link:hover {
+  color: var(--texto-claro);
+  background: rgba(149, 213, 178, 0.14);
+  transform: translateX(3px);
+}
+
+.tree-link:focus-visible {
+  outline: 2px solid var(--acento-suave);
+  outline-offset: 2px;
+  color: var(--texto-claro);
+  background: rgba(149, 213, 178, 0.14);
+}
+
+@media (max-width: 900px) {
+  .tree-nav {
+    display: none;
+  }
+}

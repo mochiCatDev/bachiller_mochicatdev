@@ -1,0 +1,35 @@
+.card-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-tarjeta);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.03)
+  );
+  padding: 20px 22px;
+  box-shadow: var(--sombra-tarjeta);
+  transition: var(--transition);
+}
+
+.card-list:hover {
+  transform: translateY(-3px);
+  border-color: var(--acento-suave-traslucido);
+  box-shadow: 0 16px 32px rgba(4, 26, 18, 0.28);
+}
+
+.item-title {
+  color: var(--primario);
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.item-details {
+  color: var(--texto-muted);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
