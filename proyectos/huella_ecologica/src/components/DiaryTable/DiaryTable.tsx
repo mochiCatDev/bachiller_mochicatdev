@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { diaryEntries } from "../../data/content";
 import "./DiaryTable.css";
 
@@ -18,7 +19,14 @@ function DiaryTable() {
         <tbody>
           {diaryEntries.map((item) => (
             <tr className="table-row" key={item.recurso}>
-              <td className="resource-type">{item.recurso}</td>
+              <td className="resource-type">
+                <FontAwesomeIcon
+                  className="resource-icon"
+                  icon={item.icono}
+                  aria-hidden
+                />
+                {item.recurso}
+              </td>
               <td className="activity-desc">{item.gasto}</td>
             </tr>
           ))}
