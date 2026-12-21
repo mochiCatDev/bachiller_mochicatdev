@@ -6,11 +6,7 @@
   overflow: hidden;
   border: 1px solid var(--borde-suave);
   border-radius: var(--radio-tarjeta);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.09),
-    rgba(255, 255, 255, 0.03)
-  );
+  background: var(--superficie-tarjeta);
   padding: 15px 18px;
   box-shadow: var(--sombra-tarjeta);
   transition: var(--transition);
@@ -20,6 +16,26 @@
   transform: translateY(-2px);
   border-color: var(--acento-suave-traslucido);
   box-shadow: 0 12px 24px rgba(4, 26, 18, 0.26);
+}
+
+.item-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.item-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.15rem;
+  color: var(--secundario);
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.card-list:hover .item-icon {
+  color: var(--acento-suave);
 }
 
 .item-title {

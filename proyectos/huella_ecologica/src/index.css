@@ -11,6 +11,9 @@
   --borde-suave: rgba(183, 228, 199, 0.45);
   --sombra-suave: 0 12px 28px rgba(4, 26, 18, 0.32), 0 3px 10px rgba(4, 26, 18, 0.16);
   --sombra-tarjeta: 0 8px 18px rgba(4, 26, 18, 0.2);
+  --superficie-tarjeta: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  --superficie-tabla: rgba(8, 28, 21, 0.34);
+  --encabezado-tabla: linear-gradient(135deg, rgba(149, 213, 178, 0.28), rgba(45, 106, 79, 0.65));
   --radio-panel: 26px;
   --radio-tarjeta: 18px;
   --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -42,7 +45,7 @@ body {
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background:
     radial-gradient(circle, transparent 20%, var(--fondo-oscuro) 100%),
-    url("src/assets/fondo.jpg");
+    url("./assets/fondo_oscuro.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
