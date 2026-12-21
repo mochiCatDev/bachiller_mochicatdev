@@ -9,11 +9,11 @@
   --acento-suave-traslucido: rgba(255, 194, 226, 0.55);
   --glass-bg: rgba(27, 67, 50, 0.8);
   --borde-suave: rgba(183, 228, 199, 0.45);
-  --sombra-suave: 0 18px 40px rgba(4, 26, 18, 0.35), 0 4px 14px rgba(4, 26, 18, 0.18);
-  --sombra-tarjeta: 0 10px 24px rgba(4, 26, 18, 0.22);
-  --radio-panel: 32px;
-  --radio-tarjeta: 22px;
-  --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --sombra-suave: 0 12px 28px rgba(4, 26, 18, 0.32), 0 3px 10px rgba(4, 26, 18, 0.16);
+  --sombra-tarjeta: 0 8px 18px rgba(4, 26, 18, 0.2);
+  --radio-panel: 26px;
+  --radio-tarjeta: 18px;
+  --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes float {
@@ -57,23 +57,28 @@ body {
 }
 
 .contenido_central {
-  width: min(1180px, 94%);
+  width: min(1120px, 94%);
   margin: 0 auto;
-  padding: 28px 0 36px;
+  padding: 18px 0 24px;
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 18px;
 }
 
 .page-layout {
   display: flex;
   align-items: flex-start;
-  gap: 26px;
+  gap: 20px;
   width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  main .comiendo-gif,
+  .header-icon {
+    animation: none;
   }
 }

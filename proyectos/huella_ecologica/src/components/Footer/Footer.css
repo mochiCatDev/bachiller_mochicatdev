@@ -3,23 +3,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 20px 26px;
+  gap: 12px;
+  padding: 13px 20px;
   background: var(--glass-bg);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--borde-suave);
-  border-radius: 28px;
+  border-radius: 22px;
   box-shadow: var(--sombra-suave);
 }
 
 .footer-avatar {
-  width: 58px;
-  height: 58px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--borde-suave);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: all 0.3s ease-in;
+}
+
+.footer-avatar:hover {
+  transform: rotate(360deg);
 }
 
 .footer-text {

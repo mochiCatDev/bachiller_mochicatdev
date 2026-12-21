@@ -7,8 +7,12 @@ function DiaryTable() {
       <table id="resources-table" className="data-table">
         <thead>
           <tr>
-            <th className="column-header">Recurso</th>
-            <th className="column-header">¿En qué lo gasto?</th>
+            <th scope="col" className="column-header">
+              Recurso
+            </th>
+            <th scope="col" className="column-header">
+              ¿En qué lo gasto?
+            </th>
           </tr>
         </thead>
         <tbody>

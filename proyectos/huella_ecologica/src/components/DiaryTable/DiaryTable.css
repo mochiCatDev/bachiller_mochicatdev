@@ -1,45 +1,94 @@
 .table-container {
   overflow-x: auto;
   border-radius: 24px;
-  border: 1px solid var(--borde-suave);
-  background: rgba(0, 0, 0, 0.28);
-  box-shadow: var(--sombra-tarjeta);
+  border: 1.5px dashed rgba(255, 194, 226, 0.5);
+  background: rgba(8, 28, 21, 0.34);
+  box-shadow:
+    0 10px 24px rgba(4, 26, 18, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  padding: 6px;
 }
 
 .data-table {
   width: 100%;
-  min-width: 540px;
-  border-collapse: collapse;
+  min-width: 500px;
+  border-collapse: separate;
+  border-spacing: 0 6px;
   background: transparent;
 }
 
 .column-header {
-  background: linear-gradient(90deg, var(--acento), #2d6a4f);
-  color: white;
-  padding: 16px 18px;
-  text-align: center;
-  border-bottom: 1px solid var(--borde-suave);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
+  background: linear-gradient(
+    135deg,
+    rgba(149, 213, 178, 0.28),
+    rgba(45, 106, 79, 0.65)
+  );
+  color: var(--texto-claro);
+  padding: 11px 16px;
+  text-align: left;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1.5px dashed rgba(255, 194, 226, 0.45);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.column-header:first-child {
+  width: 175px;
+  border-radius: 16px 0 0 16px;
+  border-right: 1.5px dashed rgba(255, 194, 226, 0.38);
+}
+
+.column-header:last-child {
+  padding-left: 20px;
+  border-radius: 0 16px 16px 0;
 }
 
 .table-row {
-  transition: var(--transition);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .table-row td {
-  padding: 15px 18px;
-  border-bottom: 1px solid rgba(183, 228, 199, 0.18);
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(183, 228, 199, 0.14);
+  border-bottom: 1px solid rgba(183, 228, 199, 0.14);
   color: var(--texto-claro);
-  line-height: 1.55;
+  line-height: 1.5;
+  vertical-align: middle;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.table-row td:first-child {
+  width: 175px;
+  border-left: 1px solid rgba(183, 228, 199, 0.14);
+  border-right: 1.5px dashed rgba(255, 194, 226, 0.35);
+  border-radius: 16px 0 0 16px;
+}
+
+.table-row td:last-child {
+  padding-left: 20px;
+  border-right: 1px solid rgba(183, 228, 199, 0.14);
+  border-radius: 0 16px 16px 0;
 }
 
 .table-row:nth-child(even) td {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(149, 213, 178, 0.08);
 }
 
 .table-row:hover {
-  background-color: rgba(255, 194, 226, 0.12);
+  transform: translateY(-2px);
+}
+
+.table-row:hover td {
+  background: rgba(255, 194, 226, 0.14);
+  border-color: rgba(255, 194, 226, 0.45);
+}
+
+.table-row:hover td:first-child {
+  border-right-color: rgba(255, 194, 226, 0.55);
 }
 
 .resource-type {
