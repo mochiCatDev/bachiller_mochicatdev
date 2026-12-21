@@ -1,4 +1,13 @@
 import comiendoGif from "../../assets/comiendo.gif";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBookOpen,
+  faEarthAmericas,
+  faLeaf,
+  faRecycle,
+  faSeedling,
+  faShoePrints,
+} from "@fortawesome/free-solid-svg-icons";
 import {
   consumptionPollutionItems,
   dailyImpacts,
@@ -19,6 +28,7 @@ function Main() {
 
       <section id="definicion" className="seccion-bloque">
         <h2 className="section-subtitle">
+          <FontAwesomeIcon className="subtitle-icon" icon={faLeaf} aria-hidden />
           ¿Qué es realmente la huella ecológica?
         </h2>
         <p>
@@ -34,7 +44,14 @@ function Main() {
       </section>
 
       <section id="rutina-impactos" className="seccion-bloque">
-        <h2 className="section-subtitle">¿Qué cosas de tu rutina pesan más?</h2>
+        <h2 className="section-subtitle">
+          <FontAwesomeIcon
+            className="subtitle-icon"
+            icon={faShoePrints}
+            aria-hidden
+          />
+          ¿Qué cosas de tu rutina pesan más?
+        </h2>
         <p>
           A veces no lo notamos, pero nuestras pequeñas decisiones diarias tienen
           un costo invisible para el medio ambiente:
@@ -45,19 +62,28 @@ function Main() {
               key={item.titulo}
               titulo={item.titulo}
               informacion={item.informacion}
+              icono={item.icono}
             />
           ))}
         </ul>
       </section>
 
       <section id="pasos" className="seccion-bloque">
-        <h2 className="section-subtitle">5 Pasos para aliviar tu huella</h2>
+        <h2 className="section-subtitle">
+          <FontAwesomeIcon
+            className="subtitle-icon"
+            icon={faSeedling}
+            aria-hidden
+          />
+          5 Pasos para aliviar tu huella
+        </h2>
         <ol>
           {footprintSolutions.map((item) => (
             <CardList
               key={item.titulo}
               titulo={item.titulo}
               informacion={item.informacion}
+              icono={item.icono}
             />
           ))}
         </ol>
@@ -65,6 +91,11 @@ function Main() {
 
       <section id="consumo-contaminacion" className="seccion-bloque">
         <h2 className="section-subtitle">
+          <FontAwesomeIcon
+            className="subtitle-icon"
+            icon={faRecycle}
+            aria-hidden
+          />
           Consumo y Contaminación: Un círculo vicioso
         </h2>
         <p>
@@ -77,6 +108,7 @@ function Main() {
               key={item.titulo}
               titulo={item.titulo}
               informacion={item.informacion}
+              icono={item.icono}
             />
           ))}
         </ul>
@@ -88,6 +120,11 @@ function Main() {
 
       <section id="reflexion" className="seccion-bloque">
         <h2 className="section-subtitle">
+          <FontAwesomeIcon
+            className="subtitle-icon"
+            icon={faEarthAmericas}
+            aria-hidden
+          />
           ¿Es mi estilo de vida sostenible hoy?
         </h2>
         <p>
@@ -102,7 +139,14 @@ function Main() {
       </section>
 
       <section id="diario-ambiental" className="seccion-bloque">
-        <h2 className="section-subtitle">Mi diario ambiental</h2>
+        <h2 className="section-subtitle">
+          <FontAwesomeIcon
+            className="subtitle-icon"
+            icon={faBookOpen}
+            aria-hidden
+          />
+          Mi diario ambiental
+        </h2>
         <DiaryTable />
       </section>
     </main>
