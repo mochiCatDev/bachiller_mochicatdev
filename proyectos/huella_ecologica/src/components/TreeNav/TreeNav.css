@@ -1,20 +1,20 @@
 .tree-nav {
-  flex: 0 0 248px;
+  flex: 0 0 100px;
   position: sticky;
-  top: 24px;
+  top: 10px;
   background: var(--glass-bg);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--borde-suave);
   border-radius: 28px;
   box-shadow: var(--sombra-suave);
-  padding: 24px 20px 20px;
+  padding: 24px 20px 10px;
 }
 
 .tree-root {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 30px;
   color: var(--primario);
   font-size: 1.05rem;
   font-weight: 700;
@@ -40,7 +40,8 @@
   margin-left: 5px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: space-around;
+  height: 500px;
 }
 
 .tree-branches::before {
