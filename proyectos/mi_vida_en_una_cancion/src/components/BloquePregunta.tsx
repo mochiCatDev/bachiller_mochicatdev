@@ -1,15 +1,20 @@
 function BloquePregunta({
   pregunta,
   respuesta,
+  className = "",
 }: {
   pregunta: string;
   respuesta: string;
+  className?: string;
 }) {
   return (
-    <div>
-      <h2>{pregunta}</h2>
-      <div dangerouslySetInnerHTML={{ __html: respuesta }}></div>
-    </div>
+    <article className={`bloque-pregunta ${className}`.trim()}>
+      <h2 className="bloque-pregunta__pregunta">{pregunta}</h2>
+      <div
+        className="bloque-pregunta__respuesta"
+        dangerouslySetInnerHTML={{ __html: respuesta }}
+      ></div>
+    </article>
   );
 }
 

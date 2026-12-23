@@ -5,7 +5,7 @@ interface ContentItem {
 
 const informacion: ContentItem[] = [
   {
-    pregunta: "Escribe una frase o parte de la canción que te represente",
+    pregunta: "¿Cuál es la canción y por qué la elegiste?",
     respuesta:
       '<p>La canción es "my future" de Billie Eilish. La elegí porque describe super bien el momento en el que estoy, como un punto de quiebre total donde decido dejar ir las distracciones, el ruido de afuera y las cosas del pasado, para concentrarme al cien por ciento en mí. Es como una promesa de que estoy esforzándome un montón por mis metas, y que mi prioridad ahorita mismo es crecer yo mismo y todo lo lindo que viene a mi vida, sintiendo cada paso más ligero.</p>',
   },
