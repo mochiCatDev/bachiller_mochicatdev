@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100..900;1,100..900&display=swap");
+
+[data-theme="light"] {
+  --primary-color: #74b9ff;
+  --primary-hover: #0984e3;
+  --button-shadow: #74b9ff66;
+  --button-border: 2px dashed #74b9ff;
+  --secondary-color: #f1f7fe;
+  --text-color: #4a5568;
+  --background-color: #eef5fc;
+  --main-bg: #ffffff;
+  --font-family-main: "Fredoka", sans-serif;
+  --font-family-header: "Lobster Two", cursive;
+  --font-family-subheader: "Poppins", sans-serif;
+  --bg-music-1: #eef2f3;
+  --bg-music-2: #e0eafc;
+  --bg-music-3: #cfd9df;
+}
+
+[data-theme="dark"] {
+  --primary-color: #a29bfe;
+  --primary-hover: #6c5ce7;
+  --button-shadow: #6c5ce744;
+  --button-border: 2px dashed #a29bfe;
+  --secondary-color: #2d3748;
+  --text-color: #e2e8f0;
+  --background-color: #1a202c;
+  --main-bg: #2d3748;
+  --font-family-main: "Fredoka", sans-serif;
+  --font-family-header: "Lobster Two", cursive;
+  --font-family-subheader: "Poppins", sans-serif;
+  --bg-music-1: #1a1525;
+  --bg-music-2: #0f172a;
+  --bg-music-3: #111827;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
