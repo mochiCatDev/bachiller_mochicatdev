@@ -51,7 +51,10 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  Administradores: 'Administradores',
+  Proyectos: 'Proyectos',
+  Comentarios: 'Comentarios',
+  Calificaciones: 'Calificaciones'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +71,92 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const AdministradoresScalarFieldEnum = {
+  id: 'id',
+  usuario: 'usuario',
+  correo: 'correo',
+  password_hash: 'password_hash',
+  ultimo_acceso: 'ultimo_acceso',
+  fecha_creacion: 'fecha_creacion',
+  fecha_actualizacion: 'fecha_actualizacion'
+} as const
+
+export type AdministradoresScalarFieldEnum = (typeof AdministradoresScalarFieldEnum)[keyof typeof AdministradoresScalarFieldEnum]
+
+
+export const ProyectosScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  portada_url: 'portada_url',
+  slug: 'slug',
+  descripcion_corta: 'descripcion_corta',
+  descripcion_larga: 'descripcion_larga',
+  materia: 'materia',
+  curso_anio: 'curso_anio',
+  tags: 'tags',
+  tecnologias: 'tecnologias',
+  estado: 'estado',
+  visibilidad: 'visibilidad',
+  ruta_github: 'ruta_github',
+  url_demo: 'url_demo',
+  fecha_creacion: 'fecha_creacion',
+  fecha_actualizacion_github: 'fecha_actualizacion_github',
+  fecha_actualizacion: 'fecha_actualizacion'
+} as const
+
+export type ProyectosScalarFieldEnum = (typeof ProyectosScalarFieldEnum)[keyof typeof ProyectosScalarFieldEnum]
+
+
+export const ComentariosScalarFieldEnum = {
+  id: 'id',
+  proyectosId: 'proyectosId',
+  autor_nombre: 'autor_nombre',
+  correo: 'correo',
+  estado_verificacion: 'estado_verificacion',
+  token_verificacion_hash: 'token_verificacion_hash',
+  fecha_expiracion_token: 'fecha_expiracion_token',
+  contenido: 'contenido',
+  fecha_creacion: 'fecha_creacion',
+  fecha_actualizacion: 'fecha_actualizacion'
+} as const
+
+export type ComentariosScalarFieldEnum = (typeof ComentariosScalarFieldEnum)[keyof typeof ComentariosScalarFieldEnum]
+
+
+export const CalificacionesScalarFieldEnum = {
+  id: 'id',
+  proyectosId: 'proyectosId',
+  puntaje: 'puntaje',
+  huella_hash: 'huella_hash',
+  fecha_creacion: 'fecha_creacion',
+  fecha_actualizacion: 'fecha_actualizacion'
+} as const
+
+export type CalificacionesScalarFieldEnum = (typeof CalificacionesScalarFieldEnum)[keyof typeof CalificacionesScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

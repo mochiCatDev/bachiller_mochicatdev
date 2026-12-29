@@ -9,7 +9,26 @@
 * 🟢 You can import this file directly.
 */
 
+export const EstadoProyecto = {
+  en_progreso: 'en_progreso',
+  terminado: 'terminado',
+  cancelado: 'cancelado'
+} as const
+
+export type EstadoProyecto = (typeof EstadoProyecto)[keyof typeof EstadoProyecto]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const Visibilidad = {
+  publico: 'publico',
+  privado: 'privado'
+} as const
+
+export type Visibilidad = (typeof Visibilidad)[keyof typeof Visibilidad]
+
+
+export const EstadoVerificacion = {
+  pendiente: 'pendiente',
+  verificado: 'verificado'
+} as const
+
+export type EstadoVerificacion = (typeof EstadoVerificacion)[keyof typeof EstadoVerificacion]

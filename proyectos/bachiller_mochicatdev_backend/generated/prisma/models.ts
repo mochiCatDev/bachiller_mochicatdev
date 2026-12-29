@@ -8,4 +8,8 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Administradores.js'
+export type * from './models/Proyectos.js'
+export type * from './models/Comentarios.js'
+export type * from './models/Calificaciones.js'
 export type * from './commonInputTypes.js'
