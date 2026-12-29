@@ -4,13 +4,14 @@ Monorepositorio personal de **mochicatdev** para reunir, organizar y publicar su
 
 En lugar de crear un repositorio distinto por cada trabajo, todos los proyectos viven en carpetas independientes dentro de este repositorio. Así el perfil de GitHub se mantiene ordenado y cada proyecto conserva su propio código, dependencias y documentación.
 
-> **Estado:** en planificación y construcción. La planificación completa y la especificación de la API están en [`docs/`](docs/), y ya hay tres subproyectos web publicados. El catálogo web interactivo previsto todavía no existe: es la primera fase del plan.
+> **Estado:** en construcción, con las decisiones de arquitectura cerradas. Ya hay tres subproyectos web publicados; el backend, el panel del administrador y el catálogo web están planificados y ordenados admin-primero (ver «Flujo de trabajo»). La planificación completa y la especificación de la API están en [`docs/`](docs/).
 
 ## Qué incluye
 
 - **`docs/`** — planificación del repositorio, especificación (en borrador) de la API del futuro catálogo y enlaces a las versiones publicadas.
 - **`proyectos/`** — un subproyecto por carpeta, cada uno con su propio `package.json`. Hoy hay tres sitios web: dos sobre temas ambientales y uno reflexivo/personal.
-- **Catálogo web (planificado)** — una página pública para descubrir los proyectos con búsqueda y filtros, más un panel privado de administración. Está definido en la planificación, pero aún no está creado.
+- **Catálogo web (planificado)** — una página pública para descubrir los proyectos con búsqueda y filtros, que leerá la base de datos a través de la API una vez que el panel la pueble. Aún no está creado.
+- **Backend y panel del administrador (planificados, repositorio privado separado)** — la API (Node.js + Express + Prisma sobre PostgreSQL) y el panel web vivirán en un repositorio privado fuera de este monorepo, no en esta publicación. Comparten un único backend con el catálogo; la seguridad no depende de la separación de repositorios, sino de la autenticación y los controles del servidor (ver la planificación, §2.3).
 
 ## Estructura
 
@@ -27,6 +28,8 @@ bachiller_mochicatdev/
     ├── huella_ecologica/          # sitio web: huella ecológica y hábitos diarios
     └── mi_vida_en_una_cancion/    # sitio web: reflexión sobre una canción y metas personales
 ```
+
+El árbol anterior es solo este repositorio público. El backend y el panel del administrador se desarrollarán en un repositorio privado separado (nombre provisional: `bachiller-panel-privado/`), con la estructura `backend/` + `panel-web/`; no forman parte de esta publicación.
 
 Las carpetas `node_modules/` y `dist/` se generan al instalar y compilar, y están excluidas con `.gitignore`; no forman parte del contenido del repositorio.
 
@@ -51,6 +54,13 @@ Los tres subproyectos usan la misma base y se instalan por separado, porque cada
 
 No hay un `package.json` en la raíz: no se instala todo junto, se trabaja dentro de la carpeta de cada subproyecto.
 
+El stack decidido para el catálogo, el backend y el panel (todavía sin implementar) es:
+
+- **Frontend público y panel:** React, TypeScript y Vite, como los subproyectos actuales; dos aplicaciones separadas que comparten un único backend.
+- **Backend:** Node.js (LTS), Express y TypeScript, organizado por capas, con Prisma como ORM.
+- **Base de datos:** PostgreSQL; en desarrollo, una instancia **local** con Docker Compose. El destino en producción (plan gratuito) se confirmará al desplegar.
+- **Persistencia:** la base de datos es la fuente de verdad que puebla el panel; `project.json` solo siembra los proyectos iniciales. La autenticación del administrador es propia (cookie `HttpOnly` y hash seguro), sin BaaS como backend principal.
+
 ## Cómo ejecutar un subproyecto
 
 ```bash
@@ -70,23 +80,27 @@ El historial de Git sigue un flujo por ramas: el trabajo avanzado en ramas `feat
 
 La construcción del repositorio completo sigue las fases definidas en [`docs/bachiller_mochicatdev.md`](docs/bachiller_mochicatdev.md):
 
-1. **Fase 1 — Monorepo y catálogo público (MVP):** estándar de metadatos `project.json` por subproyecto, catálogo web público con búsqueda y filtros por materia, año, estado, tecnología y etiquetas, y fecha de actualización sincronizada desde GitHub. Solo se muestran proyectos públicos.
-2. **Fase 2 — Panel de administración:** acceso privado para crear, editar, eliminar y mostrar u ocultar proyectos, con validación de nombres duplicados.
-3. **Fase 3 — Participación de visitantes:** calificaciones de 1 a 5 y comentarios publicados solo tras verificar el correo del visitante, con moderación desde el panel.
-4. **Fase 4 — Mejoras:** sincronización automática de fechas, estadísticas y ajustes de accesibilidad y rendimiento.
+El orden de construcción es **panel primero, catálogo después**: el panel funcional es el primer consumidor de la API y puebla la base de datos; el catálogo público lee después esa misma base a través de los endpoints públicos.
 
-La especificación de los endpoints de esas fases (autenticación, proyectos, comentarios y calificaciones) está en borrador en [`docs/api_spec.md`](docs/api_spec.md); todavía no hay una implementación en el repositorio.
+1. **Fase 0 — Datos y núcleo del backend (repositorio privado):** estándar `project.json` por subproyecto como semilla, PostgreSQL local con Docker, esquema Prisma y esqueleto Express probado con un cliente API.
+2. **Fase 1 — Panel de administración funcional (repositorio privado):** inicio de sesión y CRUD de proyectos con validación de duplicados, cambio de visibilidad y sincronización de fechas desde GitHub.
+3. **Fase 2 — Catálogo web público (este repositorio, MVP visible):** `catalogo-web/` con búsqueda y filtros por materia, año, estado, tecnología y etiquetas; solo proyectos públicos, leyendo la base de datos vía API.
+4. **Fase 3 — Participación de visitantes:** calificaciones de 1 a 5 con control por huella hasheada y comentarios publicados tras verificar el correo, con moderación desde el panel.
+5. **Fase 4 — Mejoras y producción:** sincronización automática de fechas, estadísticas, accesibilidad y rendimiento; migración de la base local a PostgreSQL gestionado en plan gratuito.
+
+La especificación de los endpoints de esas fases (autenticación, proyectos, comentarios y calificaciones) está en borrador en [`docs/api_spec.md`](docs/api_spec.md), con las decisiones de arquitectura ya cerradas; todavía no hay una implementación en el repositorio.
 
 ## Pendiente por construir
 
-- La carpeta `catalogo-web/` prevista en la planificación aún no existe.
-- Ningún subproyecto incluye todavía su `project.json`; ese archivo reunirá los metadatos (nombre, descripción, materia, año, tecnologías, estado y visibilidad) que alimentarán el catálogo.
-- Siguen abiertas las decisiones de la Fase 2 y la Fase 3: proveedor de persistencia y correo, mecanismo de sesión del administrador y control de votos duplicados.
+- La carpeta `catalogo-web/` prevista en la planificación aún no existe; se creará en la Fase 2, cuando el panel ya pueble la base de datos.
+- Ningún subproyecto incluye todavía su `project.json`; ese archivo reunirá los metadatos (nombre, descripción, materia, año, tecnologías, estado y visibilidad) que se importarán como semilla inicial a la base de datos.
+- El backend y el panel del administrador aún no existen: se crearán en el repositorio privado separado, empezando por la Fase 0 (PostgreSQL local con Docker y esquema Prisma) y la Fase 1 (panel funcional).
+- Quedan pendientes solo dos decisiones de despliegue: el proveedor de correo con dominio verificado para la verificación de comentarios, y el destino gratuito de producción para la API y la base de datos.
 
 ## Documentación
 
 - [Planificación del proyecto](docs/bachiller_mochicatdev.md) — descripción, requisitos funcionales y no funcionales, reglas de negocio, estructura de datos, mapa de pantallas, fases, riesgos y criterios de aceptación del MVP.
-- [Especificación de la API](docs/api_spec.md) — endpoints propuestos del catálogo, códigos de estado, notas de seguridad y decisiones pendientes.
+- [Especificación de la API](docs/api_spec.md) — endpoints propuestos del catálogo, códigos de estado, notas de seguridad y decisiones cerradas y pendientes.
 - [Proyectos publicados](docs/proyectos.md) — enlaces a las versiones en línea de cada subproyecto.
 
 ## Licencia

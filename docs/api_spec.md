@@ -3,12 +3,12 @@
 | Campo | Valor |
 | --- | --- |
 | Proyecto | `bachiller_mochicatdev` |
-| Estado | Borrador (en planificación) |
-| Versión | 0.1 |
-| Última actualización | 2026-12-18 |
-| Documento relacionado | [Planificación del proyecto](../planificacion/bachiller_mochicatdev.md) |
+| Estado | Borrador (decisiones de arquitectura cerradas) |
+| Versión | 0.2 |
+| Última actualización | 2026-12-28 |
+| Documento relacionado | [Planificación del proyecto](bachiller_mochicatdev.md) |
 
-> **Nota:** esta especificación es una propuesta inicial. Los endpoints aún no están implementados y las decisiones técnicas pendientes se detallan al final del documento y en la planificación del proyecto.
+> **Nota:** esta especificación es una propuesta inicial. Los endpoints aún no están implementados. Las decisiones de arquitectura (backend, persistencia, autenticación, huella de calificación y moderación) ya están cerradas y se detallan en §8 y en la planificación del proyecto; quedan pendientes el proveedor de correo con dominio verificado y el destino de producción en plan gratuito.
 
 ## Contenido
 
@@ -19,14 +19,16 @@
 5. [Calificaciones](#5-calificaciones)
 6. [Códigos de estado](#6-códigos-de-estado)
 7. [Notas de diseño y seguridad](#7-notas-de-diseño-y-seguridad)
-8. [Decisiones pendientes](#8-decisiones-pendientes)
+8. [Decisiones cerradas y pendientes](#8-decisiones-cerradas-y-pendientes)
 
 ## 1. Convenciones generales
 
 - **Ruta base:** `/api`.
 - **Formato:** JSON UTF-8 (`application/json; charset=utf-8`).
 - **Acceso:** `Público` significa que no requiere inicio de sesión; `Admin` significa que requiere una sesión válida del administrador.
-- **Autenticación:** se propone usar una cookie `HttpOnly`, `Secure` y `SameSite` o un token JWT; el mecanismo definitivo está pendiente (ver [Decisiones pendientes](#8-decisiones-pendientes)).
+- **Autenticación:** cookie de sesión propia `HttpOnly` y `Secure` (ver §8). El atributo `SameSite` se elige según el despliegue, porque el catálogo público y el panel del administrador son dos aplicaciones en orígenes distintos que comparten esta misma API.
+- **Backend único, dos consumidores:** un solo servicio (Node.js + Express + TypeScript, con Prisma sobre PostgreSQL) atiende los endpoints públicos al catálogo y los de administración al panel. En desarrollo la base de datos es PostgreSQL local (Docker Compose); en producción será PostgreSQL gestionado en plan gratuito, por confirmar al desplegar.
+- **Orígenes permitidos (CORS):** solo los orígenes del catálogo público y del panel del administrador, con credenciales solo donde se necesite la sesión. Ningún otro origen puede llamar a la API con la cookie de administrador.
 - **Privacidad:** las respuestas públicas nunca deben incluir `correo`, `correo_o_huella`, `password_hash`, `token_verificacion` ni `fecha_expiracion_token`.
 - **Proyectos privados:** en los endpoints públicos, un proyecto privado responde `404 Not Found` para no revelar su existencia.
 - **Identificadores:** los endpoints públicos de proyecto usan `slug`; los del panel de administración usan `id` interno.
@@ -36,7 +38,7 @@
 
 | Método | Endpoint | Acceso | Descripción |
 | --- | --- | --- | --- |
-| POST | `/api/auth/login` | Público | Inicia sesión del administrador (`mochicatdev`) y devuelve un token de sesión (JWT o cookie `HttpOnly`, a definir). |
+| POST | `/api/auth/login` | Público | Inicia sesión del administrador (`mochicatdev`) y establece la cookie de sesión `HttpOnly`. |
 | POST | `/api/auth/logout` | Admin | Cierra la sesión actual e invalida el token o limpia la cookie de sesión. Devuelve `204 No Content`. |
 | GET | `/api/auth/me` | Admin | Verifica si la sesión del administrador sigue activa y devuelve los datos públicos del administrador (`id`, `usuario`, `correo`, `ultimo_acceso`). |
 
@@ -52,8 +54,9 @@ Cuerpo de `POST /api/auth/login`:
 Notas:
 
 - Las credenciales incorrectas deben responder `401 Unauthorized` sin indicar si el error fue en el usuario o en la contraseña.
-- Se recomienda limitar los intentos fallidos de inicio de sesión y responder `429 Too Many Requests` cuando se supere el límite.
-- Si se utiliza una cookie de sesión, deben añadirse protección CSRF y los atributos `HttpOnly`, `Secure` y `SameSite`.
+- La contraseña se verifica contra un hash seguro (`argon2`); nunca se almacena ni se registra en texto plano.
+- Los intentos fallidos de inicio de sesión tienen límite de frecuencia y responden `429 Too Many Requests` al superarlo.
+- La cookie de sesión lleva protección CSRF y los atributos `HttpOnly` y `Secure`; `SameSite` se ajusta al despliegue entre los orígenes del catálogo y del panel.
 
 ## 3. Proyectos
 
@@ -123,12 +126,13 @@ Cuerpo de `POST /api/projects/:slug/rating`:
 | Campo | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
 | `puntaje` | entero | Sí | Valoración de 1 a 5. |
-| `correo_o_huella` | cadena | Según decisión pendiente | Identificador del visitante para evitar votos duplicados y permitir actualizar su propia calificación. Su formato definitivo está pendiente. |
+| `correo_o_huella` | cadena | Sí | Huella anónima del visitante: un identificador aleatorio generado en su navegador (por ejemplo, un UUID en `localStorage`). El servidor guarda solo su hash y lo usa para evitar votos duplicados y permitir actualizar la propia calificación. No se pide correo verificado para calificar. |
 
 Notas:
 
 - El endpoint solo acepta proyectos públicos; si el proyecto no existe o es privado, responde `404 Not Found`.
 - `puntaje` debe ser un entero entre 1 y 5; en caso contrario se responde `400 Bad Request`.
+- La huella se guarda hasheada con unicidad por proyecto: la misma huella actualiza su voto (200) en lugar de crear otro. Es una protección razonable a escala escolar; borrar los datos del navegador permite volver a votar, limitación aceptada y documentada.
 - El resumen de calificaciones se consulta en `GET /api/projects/:slug`. No se expone la lista de calificaciones individuales ni el identificador del visitante.
 
 ## 6. Códigos de estado
@@ -149,19 +153,21 @@ Notas:
 ## 7. Notas de diseño y seguridad
 
 - **Privacidad estricta:** en las respuestas públicas, el campo `correo` de los comentarios nunca se envía al frontend. Pasa lo mismo con `correo_o_huella`, los tokens de verificación y cualquier dato de sesión.
-- **Autenticación:** las contraseñas se almacenan con hash seguro. Si se usa JWT, debe definirse su expiración y revocación; si se usa cookie, debe protegerse contra CSRF.
-- **Verificación de correo:** `GET /api/comments/verify` se plantea así porque el enlace se abre desde el correo, pero tiene efecto secundario. Como alternativa más estricta, el enlace puede mostrar una página de confirmación que ejecute la verificación mediante `POST`.
+- **Autenticación:** las contraseñas se almacenan con hash seguro (`argon2`). La sesión es una cookie `HttpOnly` protegida contra CSRF, válida solo para el panel del administrador; los endpoints de administración responden `401` sin sesión válida, sin importar desde qué frontend se llamen.
+- **Separación catálogo/panel:** que el panel viva en un repositorio privado y en otro origen no lo protege por sí solo; su JavaScript es descargable por cualquiera que conozca la URL. La protección real es la sesión del servidor, los límites de frecuencia y no guardar nunca secretos en el frontend (ver planificación §2.3).
+- **Verificación de correo:** el enlace del correo abre una página de confirmación que ejecuta la verificación con `POST`; `GET /api/comments/verify?token=...` no debe tener efectos secundarios por sí solo (prefetch de correos, escáneres). El token se guarda hasheado, con expiración y un solo uso; solo los comentarios `verificado` se publican automáticamente, sin aprobación manual previa.
 - **Sincronización con GitHub:** además del botón manual `sync-github`, la actualización puede dispararse automáticamente con un webhook o una tarea programada en una fase posterior. Conviene cachear los resultados para evitar límites de peticiones de la API de GitHub.
-- **Duplicados:** el `slug` debe normalizarse y validarse como único antes de crear o editar un proyecto; el conflicto responde `409`.
-- **Control de abuso:** se recomienda aplicar límites de frecuencia a comentarios, calificaciones e intentos de inicio de sesión.
+- **Duplicados:** el `slug` debe normalizarse y validarse como único antes de crear o editar un proyecto, reforzado por una restricción única en la base de datos; el conflicto responde `409`.
+- **Control de abuso:** se aplican límites de frecuencia a comentarios, calificaciones e intentos de inicio de sesión.
 
-## 8. Decisiones pendientes
+## 8. Decisiones cerradas y pendientes
 
-| Tema | Decisión pendiente |
+| Tema | Estado |
 | --- | --- |
-| Mecanismo de autenticación | Definir si se usa cookie `HttpOnly` o token JWT, la duración de la sesión y la estrategia de revocación. |
-| Backend y persistencia | Elegir backend o BaaS (Supabase, Firebase, Cloudflare D1 o funciones serverless) y definir si los cambios del panel se guardan en una base de datos o se sincronizan con `project.json` en Git. |
-| Identificador de calificación | Definir si se exige correo verificado o si se controla por huella del navegador o IP, y si una misma calificación puede actualizarse. |
-| Moderación de comentarios | Definir si basta con la verificación de correo o si se requiere aprobación manual del administrador antes de publicar. |
-| Verificación por enlace | Confirmar si se mantiene `GET /api/comments/verify` o si se usa una página intermedia que ejecute un `POST`. |
-| Envío de correos | Elegir proveedor de correo (por ejemplo, Resend o SendGrid) y confirmar que el plan gratuito sea suficiente. |
+| Mecanismo de autenticación | **Cerrado:** cookie de sesión `HttpOnly` propia, con protección CSRF y hash `argon2` de la contraseña. Pendiente solo ajustar `SameSite` y CORS según los orígenes finales. |
+| Backend y persistencia | **Cerrado:** un único backend Node.js + Express + TypeScript con Prisma sobre PostgreSQL. Desarrollo contra base local (Docker Compose); producción en PostgreSQL gestionado gratuito por confirmar al desplegar. Los cambios del panel se guardan en la base de datos, que es la fuente de verdad; `project.json` es solo la semilla inicial. |
+| Aplicaciones consumidoras | **Cerrado:** dos frontends y un backend: `catalogo-web/` (público, en este repositorio) y `panel-web/` (privado, en un repositorio separado junto al backend). Los endpoints públicos no requieren sesión; los de administración exigen la cookie del administrador. |
+| Identificador de calificación | **Cerrado:** huella anónima del navegador guardada hasheada, única por proyecto; permite actualizar el voto. Sin correo verificado para calificar. |
+| Moderación de comentarios | **Cerrado:** la verificación del correo basta para publicar automáticamente; el administrador modera y elimina desde el panel, sin aprobación manual previa. |
+| Verificación por enlace | **Cerrado:** el enlace abre una página de confirmación que verifica con `POST`; el token se guarda hasheado, con expiración y un solo uso. |
+| Envío de correos | **Pendiente:** elegir el proveedor (candidato: Resend) tras una capa `mailer` propia, confirmar el plan gratuito y disponer de un dominio verificado para enviar a visitantes reales. |
