@@ -1,8 +1,18 @@
 import { Router } from "express";
-import { login } from "../controllers/administradores.controller.js";
+import {
+  csrf,
+  login,
+  logout,
+  me,
+} from "../controllers/administradores.controller.js";
+import { csrfProtect } from "../middlewares/csrf.js";
+import { requiereAuth } from "../middlewares/requiere-auth.js";
 
 const router = Router();
 
 router.post("/login", login);
+router.get("/csrf", requiereAuth, csrf);
+router.get("/me", requiereAuth, me);
+router.post("/logout", requiereAuth, csrfProtect, logout);
 
 export default router;
