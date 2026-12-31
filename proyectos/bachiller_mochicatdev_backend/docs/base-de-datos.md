@@ -82,16 +82,13 @@ Relaciones: tiene muchos `comentarios` y muchas `calificaciones` (§4).
 | --- | --- | --- | --- |
 | `id` | `Int` PK autoincrement | — | Identificador interno |
 | `proyecto_id` | `Int` FK → `proyectos.id` | Sí | Proyecto comentado (índice) |
-| `autor_nombre` | `String?` | No | Nombre público opcional del visitante |
-| `correo` | `String` | Sí | **Privado**: nunca sale en la API pública |
-| `estado_verificacion` | `EstadoVerificacion` | `@default(pendiente)` | `pendiente` · `verificado`; solo se publica `verificado` |
-| `token_verificacion_hash` | `String? @unique` | No | Solo el hash del token (nunca el token crudo). Se limpia (`null`) al verificar: un solo uso |
-| `fecha_expiracion_token` | `DateTime?` | No | Expiración del token; se limpia al verificar |
+| `autor_nombre` | `String` | Sí | Username público del visitante (2 a 30 caracteres, validado en la API; no puede ser el usuario del administrador) |
+| `estado_verificacion` | `EstadoVerificacion` | `@default(pendiente)` | `pendiente` · `verificado`; solo se publica si el administrador aprueba (`verificado`) |
 | `contenido` | `String` | Sí | Texto del comentario |
 | `fecha_creacion` | `DateTime` | `@default(now())` | — |
 | `fecha_actualizacion` | `DateTime` | `@updatedAt` | Cambia al verificarse |
 
-La moderación es por borrado: el panel elimina la fila (spam), no hay estado «rechazado».
+La moderación es previa: el comentario nace `pendiente` y no se publica hasta que el panel lo aprueba; para rechazar se elimina la fila (spam), no hay estado «rechazado». No se recoge correo del visitante.
 
 ### 3.4 `calificaciones`
 
@@ -128,7 +125,6 @@ En Prisma: `onDelete: Cascade` en la relación. No hay relaciones N:M ni FK desd
 | --- | --- | --- |
 | `proyectos` | `UNIQUE (slug)` | Anti-duplicados (la API responde `409`); es la clave de la semilla |
 | `administradores` | `UNIQUE (usuario)`, `UNIQUE (correo)` | Un solo login por identidad |
-| `comentarios` | `UNIQUE (token_verificacion_hash)` nullable | Búsqueda del token al verificar; `null` no choca en PostgreSQL |
 | `calificaciones` | `UNIQUE (proyecto_id, huella_hash)` | Un voto por huella y proyecto |
 | `comentarios` | `INDEX (proyecto_id, estado_verificacion)` | Comentarios visibles de un proyecto |
 | `proyectos` | `INDEX (materia)`, `INDEX (curso_anio)`, `INDEX (visibilidad, estado)` | Filtros y listado público del catálogo |
@@ -137,11 +133,11 @@ En Prisma: `onDelete: Cascade` en la relación. No hay relaciones N:M ni FK desd
 
 La base garantiza: claves primarias y foráneas, unicidad de `slug`/huella, enums cerrados, `NOT NULL` y borrado en cascada.
 
-La API garantiza (la base no lo puede expresar sola): formato del `slug` y del correo, `puntaje` entre 1 y 5, que un proyecto `privado` responda `404` en lo público, que el token no haya expirado, y que los campos privados nunca salgan al frontend.
+La API garantiza (la base no lo puede expresar sola): formato del `slug` y del username de comentario, `puntaje` entre 1 y 5, que un proyecto `privado` responda `404` en lo público, que solo se publiquen comentarios aprobados por el administrador, y que los campos privados nunca salgan al frontend.
 
 ## 7. Privacidad por diseño
 
-Nunca se devuelven en endpoints públicos: `administradores.password_hash`, `comentarios.correo`, `comentarios.token_verificacion_hash`, `comentarios.fecha_expiracion_token`, `calificaciones.huella_hash`.
+Nunca se devuelven en endpoints públicos: `administradores.password_hash`, `calificaciones.huella_hash`. Los comentarios ya no recogen correo del visitante.
 
 ## 8. Borrador de `prisma/schema.prisma`
 
@@ -222,11 +218,8 @@ model Comentario {
   id                   Int               @id @default(autoincrement())
   proyectoId           Int               @map("proyecto_id")
   proyecto             Proyecto          @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
-  autorNombre          String?           @map("autor_nombre")
-  correo               String
+  autorNombre          String            @map("autor_nombre")
   estadoVerificacion   EstadoVerificacion @default(pendiente) @map("estado_verificacion")
-  tokenVerificacionHash String?          @unique @map("token_verificacion_hash")
-  fechaExpiracionToken DateTime?         @map("fecha_expiracion_token") @db.Timestamptz(6)
   contenido            String
   fechaCreacion        DateTime          @default(now()) @map("fecha_creacion") @db.Timestamptz(6)
   fechaActualizacion   DateTime          @updatedAt @map("fecha_actualizacion") @db.Timestamptz(6)

@@ -228,11 +228,11 @@ Esta es la fase visible del MVP: los criterios de aceptación de §12 se verific
 | Estructura de aplicaciones | **Decidido:** dos frontends y un solo backend. `catalogo-web/` vive en este repositorio público; el backend y `panel-web/` viven en el repositorio privado separado, fuera de este árbol. |
 | Fuente de verdad | **Decidido:** la base de datos. `project.json` es solo la semilla inicial de los proyectos ya existentes en `proyectos/`. |
 | Orden de construcción | **Decidido:** Fase 0 (datos y núcleo), Fase 1 panel funcional, Fase 2 catálogo que lee la base de datos, Fase 3 participación de visitantes. Ver §9. |
-| Envío de correos | **Pendiente:** la verificación de comentarios requiere un proveedor externo (candidato: Resend tras una capa `mailer` propia). Pendiente confirmar plan gratuito y, sobre todo, un dominio verificado para poder enviar a correos de visitantes reales. |
+| Envío de correos | **Retirado:** los comentarios ya no verifican correo ni envían mensajes; no se necesita proveedor externo ni dominio para esta función. |
 | Autenticación del administrador | **Decidido:** sesión propia con cookie `HttpOnly`, hash seguro de contraseña y límite de intentos. Nunca almacenar contraseñas en texto plano. Pendiente solo el ajuste fino de `SameSite`/CORS según los orígenes finales de catálogo, panel y API. |
 | Calificaciones | **Decidido:** huella anónima del navegador (identificador aleatorio local, guardado hasheado) con unicidad por proyecto; una persona puede actualizar su voto. No se exige correo verificado para calificar. |
-| Moderación de comentarios | **Decidido:** publicado automático tras verificar el correo (RF-12), sin aprobación manual previa; el administrador puede eliminar desde el panel si hay spam o contenido indebido. |
-| Prioridad de comentarios | RF-07 mantiene prioridad baja y RF-12 alta por dependencia: los comentarios se entregan en la Fase 3, después de calificaciones, porque necesitan correo, panel de moderación y protección antispam ya operativos. |
+| Moderación de comentarios | **Decidido (revisado):** moderación previa del administrador. El visitante solo aporta un username, sin cuenta ni correo; el comentario nace `pendiente` y solo se publica cuando el panel lo aprueba. Sustituye a RF-12/RN-06. |
+| Prioridad de comentarios | RF-07 mantiene prioridad baja y RF-12 alta por dependencia: los comentarios se entregan en la Fase 3, después de calificaciones, porque necesitan panel de moderación y protección antispam ya operativos. |
 
 ## 11. Riesgos y mitigaciones
 
@@ -240,7 +240,7 @@ Esta es la fase visible del MVP: los criterios de aceptación de §12 se verific
 | --- | --- | --- |
 | Límite de peticiones de la API de GitHub | Las fechas de actualización no se actualizan o el catálogo falla. | Cachear los resultados y sincronizar durante el build o con GitHub Actions en lugar de consultar en cada visita. |
 | Dependencia de un servicio externo para correo o backend | Los comentarios, calificaciones o el panel dejan de funcionar si se agota la cuota gratuita. | Elegir planes gratuitos suficientes para el volumen esperado, manejar errores y documentar el proveedor usado. |
-| Spam en comentarios | El catálogo se llena de contenido no deseado. | Exigir verificación de correo, limitar la frecuencia de envíos y permitir moderación y eliminación. |
+| Spam en comentarios | El catálogo se llena de contenido no deseado. | Moderación previa (nada se publica sin aprobación), limitar la frecuencia de envíos y permitir eliminar desde el panel. |
 | Exposición de correos o datos privados | Pérdida de privacidad de los visitantes. | No devolver correos en la API pública, restringir su acceso al administrador y usar hash para tokens y contraseñas. |
 | Proyectos duplicados o metadatos inconsistentes | El catálogo muestra información duplicada o incompleta. | Validar `project.json` con un esquema y comprobar que el `slug` sea único antes de importar; la base de datos refuerza la unicidad con una restricción única. |
 | Falsa sensación de seguridad por separar el panel | Creer que el panel es seguro solo porque su repositorio es privado o su URL no se enlaza. | Tratar la separación como organización, no como seguridad: autenticación, límites de intentos y secretos solo en el servidor son la protección real (ver §2.3). |

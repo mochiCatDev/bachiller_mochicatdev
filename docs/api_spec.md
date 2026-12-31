@@ -8,14 +8,14 @@
 | Última actualización | 2026-12-28 |
 | Documento relacionado | [Planificación del proyecto](bachiller_mochicatdev.md) |
 
-> **Nota:** esta especificación es una propuesta inicial. Los endpoints aún no están implementados. Las decisiones de arquitectura (backend, persistencia, autenticación, huella de calificación y moderación) ya están cerradas y se detallan en §8 y en la planificación del proyecto; quedan pendientes el proveedor de correo con dominio verificado y el destino de producción en plan gratuito.
+> **Nota:** esta especificación es una propuesta inicial. Los endpoints aún no están implementados. Las decisiones de arquitectura (backend, persistencia, autenticación, huella de calificación y moderación) ya están cerradas y se detallan en §8 y en la planificación del proyecto; queda pendiente el destino de producción en plan gratuito.
 
 ## Contenido
 
 1. [Convenciones generales](#1-convenciones-generales)
 2. [Autenticación del administrador](#2-autenticación-del-administrador)
 3. [Proyectos](#3-proyectos)
-4. [Comentarios y verificación de correo](#4-comentarios-y-verificación-de-correo)
+4. [Comentarios con moderación](#4-comentarios-con-moderación)
 5. [Calificaciones](#5-calificaciones)
 6. [Códigos de estado](#6-códigos-de-estado)
 7. [Notas de diseño y seguridad](#7-notas-de-diseño-y-seguridad)
@@ -29,7 +29,7 @@
 - **Autenticación:** cookie de sesión propia `HttpOnly` y `Secure` (ver §8). El atributo `SameSite` se elige según el despliegue, porque el catálogo público y el panel del administrador son dos aplicaciones en orígenes distintos que comparten esta misma API.
 - **Backend único, dos consumidores:** un solo servicio (Node.js + Express + TypeScript, con Prisma sobre PostgreSQL) atiende los endpoints públicos al catálogo y los de administración al panel. En desarrollo la base de datos es PostgreSQL local (Docker Compose); en producción será PostgreSQL gestionado en plan gratuito, por confirmar al desplegar.
 - **Orígenes permitidos (CORS):** solo los orígenes del catálogo público y del panel del administrador, con credenciales solo donde se necesite la sesión. Ningún otro origen puede llamar a la API con la cookie de administrador.
-- **Privacidad:** las respuestas públicas nunca deben incluir `correo`, `correo_o_huella`, `password_hash`, `token_verificacion` ni `fecha_expiracion_token`.
+- **Privacidad:** las respuestas públicas nunca deben incluir `correo_o_huella` ni `password_hash`.
 - **Proyectos privados:** en los endpoints públicos, un proyecto privado responde `404 Not Found` para no revelar su existencia.
 - **Identificadores:** los endpoints públicos de proyecto usan `slug`; los del panel de administración usan `id` interno.
 - **Errores:** las respuestas de error deben devolver un JSON con un campo `error` descriptivo.
@@ -71,7 +71,7 @@ Notas:
 
 - Los parámetros `anio`, `tecnologia` y `tag` se mapean a los campos `curso_anio`, `tecnologias` y `tags` del modelo de datos.
 - La respuesta de detalle incluye los campos públicos del proyecto (`slug`, `nombre`, `descripcion_corta`, `descripcion_larga`, `materia`, `curso_anio`, `tags`, `tecnologias`, `estado`, `ruta_github`, `url_demo`, `portada_url`, `fecha_creacion` y `fecha_actualizacion_github`), el resumen de calificaciones (`promedio` y `total`) y los comentarios verificados (`id`, `autor_nombre`, `contenido` y `fecha_creacion`).
-- Nunca se devuelven el `correo` ni los tokens de verificación de los comentarios. Los comentarios en estado `pendiente` tampoco se muestran.
+- Los comentarios en estado `pendiente` (sin aprobar) tampoco se muestran; solo aparecen los aprobados por el administrador.
 
 ### 3.2 Endpoints del administrador
 
@@ -89,31 +89,30 @@ Notas:
 - Todos los endpoints de administración responden `401 Unauthorized` si no hay una sesión válida.
 - La actualización automática de fechas mediante webhook o tarea programada se contempla como mejora futura (Fase 4). Por ahora, la sincronización se dispara desde `POST /api/admin/projects/:id/sync-github`.
 
-## 4. Comentarios y verificación de correo
+## 4. Comentarios con moderación
 
 | Método | Endpoint | Acceso | Descripción |
 | --- | --- | --- | --- |
-| POST | `/api/projects/:slug/comments` | Público | Recibe `{ autor_nombre?, correo, contenido }`. Valida el formato del correo, crea el comentario en estado `pendiente` y envía el correo de verificación. Devuelve `201 Created`. |
-| GET | `/api/comments/verify?token=...` | Público | Valida el token enviado al correo, cambia el estado a `verificado` y hace visible el comentario. Devuelve `200 OK` si la verificación es correcta y `400 Bad Request` si el token es inválido o expiró. |
-| GET | `/api/admin/comments` | Admin | Lista los comentarios recibidos, incluyendo el `correo` y el estado de verificación para moderación y detección de spam. |
-| DELETE | `/api/admin/comments/:id` | Admin | Elimina un comentario indebido o spam. Devuelve `204 No Content`. |
+| POST | `/api/projects/:slug/comments` | Público | Recibe `{ autor_nombre, contenido }` (username del visitante, sin cuenta ni correo). Crea el comentario en estado `pendiente`, sin publicar. Devuelve `201 Created`. |
+| GET | `/api/admin/comments` | Admin | Lista los comentarios recibidos con su estado para revisión y detección de spam. |
+| POST | `/api/admin/comments/:id/approve` | Admin | Aprueba un comentario: pasa a `verificado` y se hace visible. Devuelve `200 OK`. |
+| DELETE | `/api/admin/comments/:id` | Admin | Elimina un comentario indebido o spam (forma de rechazo). Devuelve `204 No Content`. |
 
 Cuerpo de `POST /api/projects/:slug/comments`:
 
 ```json
 {
-  "autor_nombre": "Visitante",
-  "correo": "visitante@ejemplo.com",
+  "autor_nombre": "visitante_1",
   "contenido": "Muy buen proyecto."
 }
 ```
 
 Notas:
 
-- `autor_nombre` es opcional; `correo` y `contenido` son obligatorios.
+- `autor_nombre` y `contenido` son obligatorios. `autor_nombre` funciona como username: 2 a 30 caracteres (letras, números, `_`, `.`, `-`) y no puede coincidir con el usuario del administrador (se valida sin importar mayúsculas/minúsculas).
 - Solo se permiten comentarios en proyectos públicos; si el proyecto no existe o es privado, se responde `404 Not Found`.
-- El token de verificación debe ser de un solo uso, tener expiración (`fecha_expiracion_token`) y no exponerse en respuestas públicas ni en registros.
-- Un comentario solo aparece en `GET /api/projects/:slug` cuando su estado es `verificado`.
+- No se pide correo ni se envía verificación: el comentario queda `pendiente` hasta que el administrador lo apruebe en el panel.
+- Un comentario solo aparece en `GET /api/projects/:slug` cuando el administrador lo aprueba (estado `verificado`).
 
 ## 5. Calificaciones
 
@@ -139,23 +138,23 @@ Notas:
 
 | Código | Nombre | Uso |
 | --- | --- | --- |
-| 200 | OK | Consultas exitosas y actualizaciones (inicio de sesión, verificación de correo, edición de proyectos o actualización de calificación). |
+| 200 | OK | Consultas exitosas y actualizaciones (inicio de sesión, aprobación de comentarios, edición de proyectos o actualización de calificación). |
 | 201 | Created | Creación de proyectos, comentarios o calificaciones nuevas. |
 | 204 | No Content | Eliminación exitosa de proyectos o comentarios, y cierre de sesión. |
-| 400 | Bad Request | Datos inválidos: correo con formato incorrecto, puntaje fuera de 1 a 5, token inválido o expirado o campos obligatorios faltantes. |
+| 400 | Bad Request | Datos inválidos: username o contenido inválidos, puntaje fuera de 1 a 5 o campos obligatorios faltantes. |
 | 401 | Unauthorized | Falta la sesión del administrador o el token o cookie no es válido. |
 | 404 | Not Found | El proyecto no existe o es privado en un endpoint público, o el recurso solicitado no existe en administración. |
 | 409 | Conflict | `slug` duplicado al crear o editar un proyecto. |
 | 429 | Too Many Requests | Se superó el límite de intentos de inicio de sesión o de envíos de comentarios o calificaciones. |
 | 500 | Internal Server Error | Error no controlado del servidor. |
-| 502 / 503 | Bad Gateway / Service Unavailable | Falla un servicio externo, como GitHub al sincronizar o el proveedor de correo al enviar la verificación. |
+| 502 | Bad Gateway | Falla un servicio externo, como GitHub al sincronizar. |
 
 ## 7. Notas de diseño y seguridad
 
-- **Privacidad estricta:** en las respuestas públicas, el campo `correo` de los comentarios nunca se envía al frontend. Pasa lo mismo con `correo_o_huella`, los tokens de verificación y cualquier dato de sesión.
+- **Privacidad estricta:** en las respuestas públicas nunca se envía la huella de calificación (`correo_o_huella`) ni ningún dato de sesión; los comentarios ya no recogen correo electrónico.
 - **Autenticación:** las contraseñas se almacenan con hash seguro (`argon2`). La sesión es una cookie `HttpOnly` protegida contra CSRF, válida solo para el panel del administrador; los endpoints de administración responden `401` sin sesión válida, sin importar desde qué frontend se llamen.
 - **Separación catálogo/panel:** que el panel viva en un repositorio privado y en otro origen no lo protege por sí solo; su JavaScript es descargable por cualquiera que conozca la URL. La protección real es la sesión del servidor, los límites de frecuencia y no guardar nunca secretos en el frontend (ver planificación §2.3).
-- **Verificación de correo:** el enlace del correo abre una página de confirmación que ejecuta la verificación con `POST`; `GET /api/comments/verify?token=...` no debe tener efectos secundarios por sí solo (prefetch de correos, escáneres). El token se guarda hasheado, con expiración y un solo uso; solo los comentarios `verificado` se publican automáticamente, sin aprobación manual previa.
+- **Moderación previa de comentarios:** el visitante solo aporta un username (`autor_nombre`) y el contenido, sin cuenta ni correo. El comentario nace `pendiente` y no se muestra públicamente hasta que el administrador lo aprueba (`verificado`) desde el panel; si no lo aprueba, se elimina. No hay envío de correos.
 - **Sincronización con GitHub:** además del botón manual `sync-github`, la actualización puede dispararse automáticamente con un webhook o una tarea programada en una fase posterior. Conviene cachear los resultados para evitar límites de peticiones de la API de GitHub.
 - **Duplicados:** el `slug` debe normalizarse y validarse como único antes de crear o editar un proyecto, reforzado por una restricción única en la base de datos; el conflicto responde `409`.
 - **Control de abuso:** se aplican límites de frecuencia a comentarios, calificaciones e intentos de inicio de sesión.
@@ -168,6 +167,6 @@ Notas:
 | Backend y persistencia | **Cerrado:** un único backend Node.js + Express + TypeScript con Prisma sobre PostgreSQL. Desarrollo contra base local (Docker Compose); producción en PostgreSQL gestionado gratuito por confirmar al desplegar. Los cambios del panel se guardan en la base de datos, que es la fuente de verdad; `project.json` es solo la semilla inicial. |
 | Aplicaciones consumidoras | **Cerrado:** dos frontends y un backend: `catalogo-web/` (público, en este repositorio) y `panel-web/` (privado, en un repositorio separado junto al backend). Los endpoints públicos no requieren sesión; los de administración exigen la cookie del administrador. |
 | Identificador de calificación | **Cerrado:** huella anónima del navegador guardada hasheada, única por proyecto; permite actualizar el voto. Sin correo verificado para calificar. |
-| Moderación de comentarios | **Cerrado:** la verificación del correo basta para publicar automáticamente; el administrador modera y elimina desde el panel, sin aprobación manual previa. |
-| Verificación por enlace | **Cerrado:** el enlace abre una página de confirmación que verifica con `POST`; el token se guarda hasheado, con expiración y un solo uso. |
-| Envío de correos | **Pendiente:** elegir el proveedor (candidato: Resend) tras una capa `mailer` propia, confirmar el plan gratuito y disponer de un dominio verificado para enviar a visitantes reales. |
+| Moderación de comentarios | **Cerrado:** moderación previa del administrador. El comentario queda `pendiente` sin publicarse; el panel lo aprueba (`verificado`) o lo elimina. |
+| Identificación en comentarios | **Cerrado:** el visitante pone solo un username (`autor_nombre`), sin cuenta ni correo. No puede coincidir con el usuario del administrador. |
+| Envío de correos | **Retirado:** los comentarios ya no verifican correo ni envían mensajes; no se necesita proveedor de correo ni dominio para esta función. |
