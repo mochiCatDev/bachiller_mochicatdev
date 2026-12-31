@@ -1,6 +1,7 @@
 import express from "express";
 import authRoutes from "./routes/auth.routes.js";
 import session from "express-session";
+import projectsRoutes from "./routes/projects.routes.js";
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -20,6 +21,7 @@ app.use(
   }),
 );
 app.use("/api/auth", authRoutes);
+app.use("/api/projects", projectsRoutes);
 
 app.get("/", (req, res) => {
   res.json({ ok: true, mensaje: "Servidor activo." });
