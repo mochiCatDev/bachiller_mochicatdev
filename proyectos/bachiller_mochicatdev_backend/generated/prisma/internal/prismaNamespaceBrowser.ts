@@ -113,10 +113,7 @@ export const ComentariosScalarFieldEnum = {
   id: 'id',
   proyectosId: 'proyectosId',
   autor_nombre: 'autor_nombre',
-  correo: 'correo',
   estado_verificacion: 'estado_verificacion',
-  token_verificacion_hash: 'token_verificacion_hash',
-  fecha_expiracion_token: 'fecha_expiracion_token',
   contenido: 'contenido',
   fecha_creacion: 'fecha_creacion',
   fecha_actualizacion: 'fecha_actualizacion'

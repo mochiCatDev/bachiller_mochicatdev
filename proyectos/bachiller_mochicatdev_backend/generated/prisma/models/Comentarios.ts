@@ -40,10 +40,7 @@ export type ComentariosMinAggregateOutputType = {
   id: number | null
   proyectosId: number | null
   autor_nombre: string | null
-  correo: string | null
   estado_verificacion: $Enums.EstadoVerificacion | null
-  token_verificacion_hash: string | null
-  fecha_expiracion_token: Date | null
   contenido: string | null
   fecha_creacion: Date | null
   fecha_actualizacion: Date | null
@@ -53,10 +50,7 @@ export type ComentariosMaxAggregateOutputType = {
   id: number | null
   proyectosId: number | null
   autor_nombre: string | null
-  correo: string | null
   estado_verificacion: $Enums.EstadoVerificacion | null
-  token_verificacion_hash: string | null
-  fecha_expiracion_token: Date | null
   contenido: string | null
   fecha_creacion: Date | null
   fecha_actualizacion: Date | null
@@ -66,10 +60,7 @@ export type ComentariosCountAggregateOutputType = {
   id: number
   proyectosId: number
   autor_nombre: number
-  correo: number
   estado_verificacion: number
-  token_verificacion_hash: number
-  fecha_expiracion_token: number
   contenido: number
   fecha_creacion: number
   fecha_actualizacion: number
@@ -91,10 +82,7 @@ export type ComentariosMinAggregateInputType = {
   id?: true
   proyectosId?: true
   autor_nombre?: true
-  correo?: true
   estado_verificacion?: true
-  token_verificacion_hash?: true
-  fecha_expiracion_token?: true
   contenido?: true
   fecha_creacion?: true
   fecha_actualizacion?: true
@@ -104,10 +92,7 @@ export type ComentariosMaxAggregateInputType = {
   id?: true
   proyectosId?: true
   autor_nombre?: true
-  correo?: true
   estado_verificacion?: true
-  token_verificacion_hash?: true
-  fecha_expiracion_token?: true
   contenido?: true
   fecha_creacion?: true
   fecha_actualizacion?: true
@@ -117,10 +102,7 @@ export type ComentariosCountAggregateInputType = {
   id?: true
   proyectosId?: true
   autor_nombre?: true
-  correo?: true
   estado_verificacion?: true
-  token_verificacion_hash?: true
-  fecha_expiracion_token?: true
   contenido?: true
   fecha_creacion?: true
   fecha_actualizacion?: true
@@ -216,11 +198,8 @@ export type ComentariosGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type ComentariosGroupByOutputType = {
   id: number
   proyectosId: number
-  autor_nombre: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion: $Enums.EstadoVerificacion
-  token_verificacion_hash: string | null
-  fecha_expiracion_token: Date | null
   contenido: string
   fecha_creacion: Date
   fecha_actualizacion: Date
@@ -252,11 +231,8 @@ export type ComentariosWhereInput = {
   NOT?: Prisma.ComentariosWhereInput | Prisma.ComentariosWhereInput[]
   id?: Prisma.IntFilter<"Comentarios"> | number
   proyectosId?: Prisma.IntFilter<"Comentarios"> | number
-  autor_nombre?: Prisma.StringNullableFilter<"Comentarios"> | string | null
-  correo?: Prisma.StringFilter<"Comentarios"> | string
+  autor_nombre?: Prisma.StringFilter<"Comentarios"> | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFilter<"Comentarios"> | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.StringNullableFilter<"Comentarios"> | string | null
-  fecha_expiracion_token?: Prisma.DateTimeNullableFilter<"Comentarios"> | Date | string | null
   contenido?: Prisma.StringFilter<"Comentarios"> | string
   fecha_creacion?: Prisma.DateTimeFilter<"Comentarios"> | Date | string
   fecha_actualizacion?: Prisma.DateTimeFilter<"Comentarios"> | Date | string
@@ -266,11 +242,8 @@ export type ComentariosWhereInput = {
 export type ComentariosOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   proyectosId?: Prisma.SortOrder
-  autor_nombre?: Prisma.SortOrderInput | Prisma.SortOrder
-  correo?: Prisma.SortOrder
+  autor_nombre?: Prisma.SortOrder
   estado_verificacion?: Prisma.SortOrder
-  token_verificacion_hash?: Prisma.SortOrderInput | Prisma.SortOrder
-  fecha_expiracion_token?: Prisma.SortOrderInput | Prisma.SortOrder
   contenido?: Prisma.SortOrder
   fecha_creacion?: Prisma.SortOrder
   fecha_actualizacion?: Prisma.SortOrder
@@ -279,29 +252,23 @@ export type ComentariosOrderByWithRelationInput = {
 
 export type ComentariosWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  token_verificacion_hash?: string
   AND?: Prisma.ComentariosWhereInput | Prisma.ComentariosWhereInput[]
   OR?: Prisma.ComentariosWhereInput[]
   NOT?: Prisma.ComentariosWhereInput | Prisma.ComentariosWhereInput[]
   proyectosId?: Prisma.IntFilter<"Comentarios"> | number
-  autor_nombre?: Prisma.StringNullableFilter<"Comentarios"> | string | null
-  correo?: Prisma.StringFilter<"Comentarios"> | string
+  autor_nombre?: Prisma.StringFilter<"Comentarios"> | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFilter<"Comentarios"> | $Enums.EstadoVerificacion
-  fecha_expiracion_token?: Prisma.DateTimeNullableFilter<"Comentarios"> | Date | string | null
   contenido?: Prisma.StringFilter<"Comentarios"> | string
   fecha_creacion?: Prisma.DateTimeFilter<"Comentarios"> | Date | string
   fecha_actualizacion?: Prisma.DateTimeFilter<"Comentarios"> | Date | string
   proyectos?: Prisma.XOR<Prisma.ProyectosScalarRelationFilter, Prisma.ProyectosWhereInput>
-}, "id" | "token_verificacion_hash">
+}, "id">
 
 export type ComentariosOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   proyectosId?: Prisma.SortOrder
-  autor_nombre?: Prisma.SortOrderInput | Prisma.SortOrder
-  correo?: Prisma.SortOrder
+  autor_nombre?: Prisma.SortOrder
   estado_verificacion?: Prisma.SortOrder
-  token_verificacion_hash?: Prisma.SortOrderInput | Prisma.SortOrder
-  fecha_expiracion_token?: Prisma.SortOrderInput | Prisma.SortOrder
   contenido?: Prisma.SortOrder
   fecha_creacion?: Prisma.SortOrder
   fecha_actualizacion?: Prisma.SortOrder
@@ -318,22 +285,16 @@ export type ComentariosScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ComentariosScalarWhereWithAggregatesInput | Prisma.ComentariosScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Comentarios"> | number
   proyectosId?: Prisma.IntWithAggregatesFilter<"Comentarios"> | number
-  autor_nombre?: Prisma.StringNullableWithAggregatesFilter<"Comentarios"> | string | null
-  correo?: Prisma.StringWithAggregatesFilter<"Comentarios"> | string
+  autor_nombre?: Prisma.StringWithAggregatesFilter<"Comentarios"> | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionWithAggregatesFilter<"Comentarios"> | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.StringNullableWithAggregatesFilter<"Comentarios"> | string | null
-  fecha_expiracion_token?: Prisma.DateTimeNullableWithAggregatesFilter<"Comentarios"> | Date | string | null
   contenido?: Prisma.StringWithAggregatesFilter<"Comentarios"> | string
   fecha_creacion?: Prisma.DateTimeWithAggregatesFilter<"Comentarios"> | Date | string
   fecha_actualizacion?: Prisma.DateTimeWithAggregatesFilter<"Comentarios"> | Date | string
 }
 
 export type ComentariosCreateInput = {
-  autor_nombre?: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion?: $Enums.EstadoVerificacion
-  token_verificacion_hash?: string | null
-  fecha_expiracion_token?: Date | string | null
   contenido: string
   fecha_creacion?: Date | string
   fecha_actualizacion?: Date | string
@@ -343,22 +304,16 @@ export type ComentariosCreateInput = {
 export type ComentariosUncheckedCreateInput = {
   id?: number
   proyectosId: number
-  autor_nombre?: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion?: $Enums.EstadoVerificacion
-  token_verificacion_hash?: string | null
-  fecha_expiracion_token?: Date | string | null
   contenido: string
   fecha_creacion?: Date | string
   fecha_actualizacion?: Date | string
 }
 
 export type ComentariosUpdateInput = {
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -368,11 +323,8 @@ export type ComentariosUpdateInput = {
 export type ComentariosUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   proyectosId?: Prisma.IntFieldUpdateOperationsInput | number
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -381,22 +333,16 @@ export type ComentariosUncheckedUpdateInput = {
 export type ComentariosCreateManyInput = {
   id?: number
   proyectosId: number
-  autor_nombre?: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion?: $Enums.EstadoVerificacion
-  token_verificacion_hash?: string | null
-  fecha_expiracion_token?: Date | string | null
   contenido: string
   fecha_creacion?: Date | string
   fecha_actualizacion?: Date | string
 }
 
 export type ComentariosUpdateManyMutationInput = {
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,11 +351,8 @@ export type ComentariosUpdateManyMutationInput = {
 export type ComentariosUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   proyectosId?: Prisma.IntFieldUpdateOperationsInput | number
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -429,10 +372,7 @@ export type ComentariosCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   proyectosId?: Prisma.SortOrder
   autor_nombre?: Prisma.SortOrder
-  correo?: Prisma.SortOrder
   estado_verificacion?: Prisma.SortOrder
-  token_verificacion_hash?: Prisma.SortOrder
-  fecha_expiracion_token?: Prisma.SortOrder
   contenido?: Prisma.SortOrder
   fecha_creacion?: Prisma.SortOrder
   fecha_actualizacion?: Prisma.SortOrder
@@ -447,10 +387,7 @@ export type ComentariosMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   proyectosId?: Prisma.SortOrder
   autor_nombre?: Prisma.SortOrder
-  correo?: Prisma.SortOrder
   estado_verificacion?: Prisma.SortOrder
-  token_verificacion_hash?: Prisma.SortOrder
-  fecha_expiracion_token?: Prisma.SortOrder
   contenido?: Prisma.SortOrder
   fecha_creacion?: Prisma.SortOrder
   fecha_actualizacion?: Prisma.SortOrder
@@ -460,10 +397,7 @@ export type ComentariosMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   proyectosId?: Prisma.SortOrder
   autor_nombre?: Prisma.SortOrder
-  correo?: Prisma.SortOrder
   estado_verificacion?: Prisma.SortOrder
-  token_verificacion_hash?: Prisma.SortOrder
-  fecha_expiracion_token?: Prisma.SortOrder
   contenido?: Prisma.SortOrder
   fecha_creacion?: Prisma.SortOrder
   fecha_actualizacion?: Prisma.SortOrder
@@ -521,11 +455,8 @@ export type EnumEstadoVerificacionFieldUpdateOperationsInput = {
 }
 
 export type ComentariosCreateWithoutProyectosInput = {
-  autor_nombre?: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion?: $Enums.EstadoVerificacion
-  token_verificacion_hash?: string | null
-  fecha_expiracion_token?: Date | string | null
   contenido: string
   fecha_creacion?: Date | string
   fecha_actualizacion?: Date | string
@@ -533,11 +464,8 @@ export type ComentariosCreateWithoutProyectosInput = {
 
 export type ComentariosUncheckedCreateWithoutProyectosInput = {
   id?: number
-  autor_nombre?: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion?: $Enums.EstadoVerificacion
-  token_verificacion_hash?: string | null
-  fecha_expiracion_token?: Date | string | null
   contenido: string
   fecha_creacion?: Date | string
   fecha_actualizacion?: Date | string
@@ -575,11 +503,8 @@ export type ComentariosScalarWhereInput = {
   NOT?: Prisma.ComentariosScalarWhereInput | Prisma.ComentariosScalarWhereInput[]
   id?: Prisma.IntFilter<"Comentarios"> | number
   proyectosId?: Prisma.IntFilter<"Comentarios"> | number
-  autor_nombre?: Prisma.StringNullableFilter<"Comentarios"> | string | null
-  correo?: Prisma.StringFilter<"Comentarios"> | string
+  autor_nombre?: Prisma.StringFilter<"Comentarios"> | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFilter<"Comentarios"> | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.StringNullableFilter<"Comentarios"> | string | null
-  fecha_expiracion_token?: Prisma.DateTimeNullableFilter<"Comentarios"> | Date | string | null
   contenido?: Prisma.StringFilter<"Comentarios"> | string
   fecha_creacion?: Prisma.DateTimeFilter<"Comentarios"> | Date | string
   fecha_actualizacion?: Prisma.DateTimeFilter<"Comentarios"> | Date | string
@@ -587,22 +512,16 @@ export type ComentariosScalarWhereInput = {
 
 export type ComentariosCreateManyProyectosInput = {
   id?: number
-  autor_nombre?: string | null
-  correo: string
+  autor_nombre: string
   estado_verificacion?: $Enums.EstadoVerificacion
-  token_verificacion_hash?: string | null
-  fecha_expiracion_token?: Date | string | null
   contenido: string
   fecha_creacion?: Date | string
   fecha_actualizacion?: Date | string
 }
 
 export type ComentariosUpdateWithoutProyectosInput = {
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -610,11 +529,8 @@ export type ComentariosUpdateWithoutProyectosInput = {
 
 export type ComentariosUncheckedUpdateWithoutProyectosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -622,11 +538,8 @@ export type ComentariosUncheckedUpdateWithoutProyectosInput = {
 
 export type ComentariosUncheckedUpdateManyWithoutProyectosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  autor_nombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  autor_nombre?: Prisma.StringFieldUpdateOperationsInput | string
   estado_verificacion?: Prisma.EnumEstadoVerificacionFieldUpdateOperationsInput | $Enums.EstadoVerificacion
-  token_verificacion_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fecha_expiracion_token?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contenido?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_creacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fecha_actualizacion?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -638,10 +551,7 @@ export type ComentariosSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   proyectosId?: boolean
   autor_nombre?: boolean
-  correo?: boolean
   estado_verificacion?: boolean
-  token_verificacion_hash?: boolean
-  fecha_expiracion_token?: boolean
   contenido?: boolean
   fecha_creacion?: boolean
   fecha_actualizacion?: boolean
@@ -652,10 +562,7 @@ export type ComentariosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   proyectosId?: boolean
   autor_nombre?: boolean
-  correo?: boolean
   estado_verificacion?: boolean
-  token_verificacion_hash?: boolean
-  fecha_expiracion_token?: boolean
   contenido?: boolean
   fecha_creacion?: boolean
   fecha_actualizacion?: boolean
@@ -666,10 +573,7 @@ export type ComentariosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   proyectosId?: boolean
   autor_nombre?: boolean
-  correo?: boolean
   estado_verificacion?: boolean
-  token_verificacion_hash?: boolean
-  fecha_expiracion_token?: boolean
   contenido?: boolean
   fecha_creacion?: boolean
   fecha_actualizacion?: boolean
@@ -680,16 +584,13 @@ export type ComentariosSelectScalar = {
   id?: boolean
   proyectosId?: boolean
   autor_nombre?: boolean
-  correo?: boolean
   estado_verificacion?: boolean
-  token_verificacion_hash?: boolean
-  fecha_expiracion_token?: boolean
   contenido?: boolean
   fecha_creacion?: boolean
   fecha_actualizacion?: boolean
 }
 
-export type ComentariosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "proyectosId" | "autor_nombre" | "correo" | "estado_verificacion" | "token_verificacion_hash" | "fecha_expiracion_token" | "contenido" | "fecha_creacion" | "fecha_actualizacion", ExtArgs["result"]["comentarios"]>
+export type ComentariosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "proyectosId" | "autor_nombre" | "estado_verificacion" | "contenido" | "fecha_creacion" | "fecha_actualizacion", ExtArgs["result"]["comentarios"]>
 export type ComentariosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   proyectos?: boolean | Prisma.ProyectosDefaultArgs<ExtArgs>
 }
@@ -708,11 +609,8 @@ export type $ComentariosPayload<ExtArgs extends runtime.Types.Extensions.Interna
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     proyectosId: number
-    autor_nombre: string | null
-    correo: string
+    autor_nombre: string
     estado_verificacion: $Enums.EstadoVerificacion
-    token_verificacion_hash: string | null
-    fecha_expiracion_token: Date | null
     contenido: string
     fecha_creacion: Date
     fecha_actualizacion: Date
@@ -1143,10 +1041,7 @@ export interface ComentariosFieldRefs {
   readonly id: Prisma.FieldRef<"Comentarios", 'Int'>
   readonly proyectosId: Prisma.FieldRef<"Comentarios", 'Int'>
   readonly autor_nombre: Prisma.FieldRef<"Comentarios", 'String'>
-  readonly correo: Prisma.FieldRef<"Comentarios", 'String'>
   readonly estado_verificacion: Prisma.FieldRef<"Comentarios", 'EstadoVerificacion'>
-  readonly token_verificacion_hash: Prisma.FieldRef<"Comentarios", 'String'>
-  readonly fecha_expiracion_token: Prisma.FieldRef<"Comentarios", 'DateTime'>
   readonly contenido: Prisma.FieldRef<"Comentarios", 'String'>
   readonly fecha_creacion: Prisma.FieldRef<"Comentarios", 'DateTime'>
   readonly fecha_actualizacion: Prisma.FieldRef<"Comentarios", 'DateTime'>
