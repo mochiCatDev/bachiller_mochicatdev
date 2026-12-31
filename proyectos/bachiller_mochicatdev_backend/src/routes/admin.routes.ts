@@ -1,5 +1,9 @@
 import { Router } from "express";
 import {
+  eliminarAdminComentario,
+  listarAdminComentarios,
+} from "../controllers/comentarios.controller.js";
+import {
   actualizarProyecto,
   crearProyecto,
   eliminarProyecto,
@@ -18,5 +22,7 @@ router.post("/projects", csrfProtect, crearProyecto);
 router.patch("/projects/:id", csrfProtect, actualizarProyecto);
 router.delete("/projects/:id", csrfProtect, eliminarProyecto);
 router.post("/projects/:id/sync-github", csrfProtect, sincronizarGithub);
+router.get("/comments", listarAdminComentarios);
+router.delete("/comments/:id", csrfProtect, eliminarAdminComentario);
 
 export default router;
