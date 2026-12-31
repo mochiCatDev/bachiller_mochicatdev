@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { calificarProyecto } from "../controllers/calificaciones.controller.js";
 import { crearComentario } from "../controllers/comentarios.controller.js";
 import {
   listarProyectos,
@@ -10,5 +11,6 @@ const router = Router();
 router.get("/", listarProyectos);
 router.get("/:slug", obtenerProyecto);
 router.post("/:slug/comments", crearComentario);
+router.post("/:slug/rating", calificarProyecto);
 
 export default router;
